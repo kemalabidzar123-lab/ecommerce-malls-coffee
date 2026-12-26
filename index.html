@@ -394,5 +394,85 @@ function paksaHilanginEmot(){
 paksaHilanginEmot();
 setInterval(paksaHilanginEmot, 600);
 </script>
+<style>
+/* FOTO: satu gaya warna, satu sudut, satu rasio */
+img{
+  object-fit:cover !important;
+  aspect-ratio:4/3;
+  filter:saturate(.92) contrast(1.05) brightness(.98);
+}
+</style>
+
+<script>
+function benahinLatin(){
+  // 1. BAHASA: pilih "lo" semua, plus benerin typo
+  const gantiTeks = [
+    ["Tempatmu", "Tempat Lo"],
+    ["tempatmu", "tempat lo"],
+    ["Keranjang Kamu", "Keranjang Lo"],
+    ["keranjang kamu", "keranjang lo"],
+    ["tarik nafas", "tarik napas"],
+    ["Tarik nafas", "Tarik napas"],
+    ["nafas", "napas"],
+    // 2. DAFTAR MEMBER vs DAFTAR AKUN: jelasin bedanya
+    ["Daftar Member", "Daftar Member Mahasiswa (diskon 10%)"],
+    ["Daftar Akun", "Daftar Akun (buat pesan online)"]
+  ];
+
+  const jalan = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = jalan.nextNode())) {
+    let teks = node.textContent;
+    gantiTeks.forEach(([dari, jadi]) => {
+      if (teks.includes(dari) && !teks.includes(jadi)) {
+        teks = teks.split(dari).join(jadi);
+      }
+    });
+    if (teks !== node.textContent) node.textContent = teks;
+  }
+
+  // 3. "Menu gak ketemu" cuma boleh muncul kalo lagi nyari beneran
+  const kolomCari = document.querySelector("input[type='search'], input[placeholder*='Cari'], input[placeholder*='cari']");
+  const lagiNyari = kolomCari && kolomCari.value.trim() !== "";
+  document.querySelectorAll("div, p, span, h3, h4").forEach((el) => {
+    if (el.children.length === 0 &&
+        el.textContent.trim().includes("Menu gak ketemu")) {
+      el.style.setProperty("display", lagiNyari ? "" : "none", "important");
+    }
+  });
+
+  // 4. PROMO BUNDLING: kalo kosong, isi paket bundling
+  const judulBundling = [...document.querySelectorAll("h1, h2, h3, div")].find((el) =>
+    el.children.length === 0 &&
+    el.textContent.trim().toLowerCase().includes("promo bundling")
+  );
+  if (judulBundling && !document.querySelector(".isi-bundling")) {
+    const isi = document.createElement("div");
+    isi.className = "isi-bundling";
+    isi.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0;";
+    isi.innerHTML = `
+      <div style="border:1px solid #e5ddd5;border-radius:16px;padding:20px;background:#fff">
+        <h4 style="margin:0 0 8px">Paket Nugas Berdua</h4>
+        <p style="margin:0 0 12px;color:#666">2 kopi susu + 1 brunch, buat nemenin deadline.</p>
+        <b>Rp49.000</b> <s style="color:#999">Rp68.000</s>
+      </div>
+      <div style="border:1px solid #e5ddd5;border-radius:16px;padding:20px;background:#fff">
+        <h4 style="margin:0 0 8px">Paket Mahasiswa</h4>
+        <p style="margin:0 0 12px;color:#666">1 Black Series + 1 pastry, tunjukin KTM.</p>
+        <b>Rp29.000</b> <s style="color:#999">Rp42.000</s>
+      </div>
+      <div style="border:1px solid #e5ddd5;border-radius:16px;padding:20px;background:#fff">
+        <h4 style="margin:0 0 8px">Paket Mocktail Sore</h4>
+        <p style="margin:0 0 12px;color:#666">2 mocktail + 1 snack, jam 15.00-18.00.</p>
+        <b>Rp45.000</b> <s style="color:#999">Rp64.000</s>
+      </div>
+    `;
+    judulBundling.after(isi);
+  }
+}
+benahinLatin();
+setInterval(benahinLatin, 800);
+document.addEventListener("input", benahinLatin);
+</script>
 </body>
 </html>
