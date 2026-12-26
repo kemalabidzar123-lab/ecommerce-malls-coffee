@@ -7,8 +7,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="payment.css">
-<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1226b8">
+<style>
+/* Promo Bundling: slide geser, 3 paket aja */
+#bundle-track{
+  display:flex;
+  gap:18px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding:6px 4px 18px;
+  scrollbar-width:thin;
+}
+#bundle-track > *{
+  flex:0 0 min(340px, 85vw);
+  scroll-snap-align:start;
+}
+#bundle-track > *:nth-child(n+4){
+  display:none;
+}
+/* Foto: satu gaya warna biar ga terasa stok campur aduk */
+img{
+  object-fit:cover;
+  filter:saturate(.92) contrast(1.05) brightness(.98);
+}
+</style>
 </head>
 <body>
 
@@ -19,42 +41,40 @@
     </div>
     <button class="icon-btn" onclick="openModal('login')">Masuk</button>
   </div>
-
 </header>
 
 <section class="resto">
   <div class="slider">
-  <div class="slides" id="slides">
-    <div class="slide"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=1200"><div class="caption">Latin Energy Kopi Susu<span>Rp 18.000</span></div></div>
-    <div class="slide"><img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=1200"><div class="caption">Dimsum Ayam<span>Rp 18.000</span></div></div>
-    <div class="slide"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=1200"><div class="caption">Nasi Ayam Sambal Matah<span>Rp 20.000</span></div></div>
-    <div class="slide"><img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=1200"><div class="caption">Blue Ocean Mocktail<span>Rp 20.000</span></div></div>
-    <div class="slide"><img src="maca.jpg"><div class="caption">Matcha Latte<span>Rp 22.000</span></div></div>
+    <div class="slides" id="slides">
+      <div class="slide"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=1200" alt="Latin Energy Kopi Susu"><div class="caption">Latin Energy Kopi Susu<span>Rp 18.000</span></div></div>
+      <div class="slide"><img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=1200" alt="Dimsum Ayam"><div class="caption">Dimsum Ayam<span>Rp 18.000</span></div></div>
+      <div class="slide"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=1200" alt="Nasi Ayam Sambal Matah"><div class="caption">Nasi Ayam Sambal Matah<span>Rp 20.000</span></div></div>
+      <div class="slide"><img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=1200" alt="Blue Ocean Mocktail"><div class="caption">Blue Ocean Mocktail<span>Rp 20.000</span></div></div>
+      <div class="slide"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiZd49ObWRPRmtkCtf3lx0WWPa9PquQtcDq1MGp14Y7iPbAVShq-uoRBoD&s=10" alt="Matcha Latte"><div class="caption">Matcha Latte<span>Rp 22.000</span></div></div>
+    </div>
+    <div class="dots" id="dots"></div>
   </div>
-  <div class="dots" id="dots"></div>
-</div>
+
   <div class="resto-info">
     <div class="logo-hero">
-  <svg class="perahu kiri" viewBox="0 0 120 90" fill="none">
-    <path d="M6 48 L58 12 L112 48 L92 82 L24 82 Z" fill="white"/>
-    <path d="M6 48 L60 60 L112 48 M58 12 L60 60 L58 82 M24 82 L60 60 L92 82" stroke="#0a1f8f" stroke-width="5" stroke-linejoin="round"/>
-  </svg>
-
-  <h1>LATIN<small>COFFEE & BRUNCH</small></h1>
-
-  <svg class="perahu kanan" viewBox="0 0 120 90" fill="none">
-    <path d="M6 48 L58 12 L112 48 L92 82 L24 82 Z" fill="white"/>
-    <path d="M6 48 L60 60 L112 48 M58 12 L60 60 L58 82 M24 82 L60 60 L92 82" stroke="#0a1f8f" stroke-width="5" stroke-linejoin="round"/>
-  </svg>
-</div>
-    <p>Tempatmu isi energi dan tarik nafas sebelum kembali berlayar</p>
-    <p class="promo">Diskon 10% untuk member mahasiswa. Cek juga promo bundling.</p>
-    <button class="btn-member" onclick="openModal('member')">Daftar Member</button>
-    <button class="btn-daftar" onclick="openModal('register')">Daftar Akun</button>
+      <svg class="perahu kiri" viewBox="0 0 120 90" fill="none">
+        <path d="M6 48 L58 12 L112 48 L92 82 L24 82 Z" fill="white"/>
+        <path d="M6 48 L60 60 L112 48 M58 12 L60 60 L58 82 M24 82 L60 60 L92 82" stroke="#0a1f8f" stroke-width="5" stroke-linejoin="round"/>
+      </svg>
+      <h1>LATIN<small>COFFEE &amp; BRUNCH</small></h1>
+      <svg class="perahu kanan" viewBox="0 0 120 90" fill="none">
+        <path d="M6 48 L58 12 L112 48 L92 82 L24 82 Z" fill="white"/>
+        <path d="M6 48 L60 60 L112 48 M58 12 L60 60 L58 82 M24 82 L60 60 L92 82" stroke="#0a1f8f" stroke-width="5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <p>Tempat lo isi energi dan tarik napas sebelum kembali berlayar</p>
+    <p class="promo">Daftarkan Loyalty untuk dapatkan benefit.</p>
+    <button class="btn-member" onclick="openModal('member')">Loyalty Sign (Get Benefit)</button>
   </div>
 </section>
 
 <nav class="kategori" id="kategori"></nav>
+
 <section class="bundling">
   <div class="bundling-head">
     <h2>Promo Bundling</h2>
@@ -63,6 +83,7 @@
     <div class="bundle-track" id="bundle-track"></div>
   </div>
 </section>
+
 <main id="menu-container"></main>
 <p id="kosong" style="display:none;text-align:center;padding:30px">Menu gak ketemu nih</p>
 
@@ -93,440 +114,1719 @@
 </div>
 
 <script src="script.js"></script>
-<script src="payment.js"></script>
+<style>
+/* Efek terbang ke keranjang */
+.terbang-ke-keranjang{
+  position:fixed; z-index:9999; pointer-events:none;
+  width:64px; height:64px; border-radius:16px; object-fit:cover;
+  box-shadow:0 12px 28px rgba(18,38,184,.35);
+  transition:all .75s cubic-bezier(.5,-0.1,.3,1);
+}
+/* Keranjang mantul pas item masuk */
+@keyframes mantulKeranjang{
+  0%{ transform:scale(1); }
+  40%{ transform:scale(1.08); }
+  70%{ transform:scale(.97); }
+  100%{ transform:scale(1); }
+}
+.keranjang-mantul{ animation:mantulKeranjang .45s ease; }
+/* Tombol tambah ditekan */
+.tombol-ditekan{ transform:scale(.92) !important; }
+/* Notif kecil */
+.notif-tambah{
+  position:fixed; left:50%; bottom:96px; z-index:9999;
+  transform:translate(-50%, 16px); opacity:0;
+  background:#1226b8; color:#fff; font-weight:700;
+  padding:12px 20px; border-radius:999px;
+  box-shadow:0 12px 28px rgba(18,38,184,.35);
+  transition:all .3s ease; pointer-events:none;
+  max-width:88vw; text-align:center;
+}
+.notif-tambah.tampil{ transform:translate(-50%, 0); opacity:1; }
+/* Kategori aktif */
+#kategori .kategori-aktif{
+  background:#1226b8 !important; color:#fff !important;
+}
+/* Menu muncul halus pas ganti kategori */
+@keyframes menuMuncul{
+  from{ opacity:0; transform:translateY(14px); }
+  to{ opacity:1; transform:none; }
+}
+.menu-muncul{ animation:menuMuncul .35s ease; }
+</style>
+
 <script>
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+const NAMA_KATEGORI = ["Semua", "Latin Energy Series", "Black Series", "Non Coffee", "Mocktail", "Brunch"];
+
+// ---------- 1. EFEK KLIK TAMBAH PESANAN ----------
+const notif = document.createElement("div");
+notif.className = "notif-tambah";
+document.body.appendChild(notif);
+let timerNotif;
+
+function tampilNotif(teks){
+  notif.textContent = teks;
+  notif.classList.add("tampil");
+  clearTimeout(timerNotif);
+  timerNotif = setTimeout(() => notif.classList.remove("tampil"), 1600);
+}
+
+document.addEventListener("click", (e) => {
+  const tombol = e.target.closest("button, a");
+  if (!tombol) return;
+  const teks = tombol.textContent.trim();
+  const tombolTambah = teks === "+" || /tambah/i.test(teks);
+  if (!tombolTambah) return;
+
+  // Tombolnya mengecil sebentar
+  tombol.classList.add("tombol-ditekan");
+  setTimeout(() => tombol.classList.remove("tombol-ditekan"), 160);
+
+  // Cari kartu menunya, ambil foto sama namanya
+  let kartu = tombol;
+  for (let i = 0; i < 6 && kartu.parentElement; i++) {
+    kartu = kartu.parentElement;
+    if (kartu.querySelector("img")) break;
+  }
+  const foto = kartu.querySelector("img");
+  const namaMenu = (kartu.querySelector("h3, h4")?.textContent || "Menu").trim();
+  const keranjang = document.getElementById("cart-bar");
+
+  if (foto && keranjang) {
+    const dari = foto.getBoundingClientRect();
+    const ke = keranjang.getBoundingClientRect();
+    const klon = foto.cloneNode();
+    klon.className = "terbang-ke-keranjang";
+    klon.style.left = dari.left + "px";
+    klon.style.top = dari.top + "px";
+    document.body.appendChild(klon);
+
+    requestAnimationFrame(() => {
+      klon.style.left = (ke.left + ke.width / 2 - 16) + "px";
+      klon.style.top = (ke.top + ke.height / 2 - 16) + "px";
+      klon.style.width = "32px";
+      klon.style.height = "32px";
+      klon.style.opacity = "0.25";
+      klon.style.borderRadius = "50%";
+    });
+
+    setTimeout(() => {
+      klon.remove();
+      keranjang.classList.remove("keranjang-mantul");
+      void keranjang.offsetWidth;
+      keranjang.classList.add("keranjang-mantul");
+    }, 760);
+  }
+
+  tampilNotif(namaMenu + " masuk keranjang");
+});
+
+// ---------- 2. KLIK KATEGORI, MENUNYA LANGSUNG MUNCUL ----------
+function blokKategori(){
+  const wadah = document.getElementById("menu-container");
+  if (!wadah) return [];
+  const judul = [...wadah.querySelectorAll("h1, h2, h3")].filter((el) =>
+    NAMA_KATEGORI.some((nama) =>
+      nama !== "Semua" && el.textContent.trim().includes(nama))
+  );
+  return judul.map((el) => {
+    let blok = el;
+    for (let i = 0; i < 4 && blok.parentElement && blok.parentElement !== wadah; i++) {
+      blok = blok.parentElement;
+    }
+    return { nama: el.textContent.trim(), blok };
+  }).filter((item, i, arr) =>
+    arr.findIndex((x) => x.blok === item.blok) === i);
+}
+
+document.addEventListener("click", (e) => {
+  const tombol = e.target.closest("#kategori button, #kategori a");
+  if (!tombol) return;
+  const pilihan = NAMA_KATEGORI.find((nama) =>
+    tombol.textContent.trim().includes(nama));
+  if (!pilihan) return;
+
+  // Tandai kategori yang aktif
+  document.querySelectorAll("#kategori button, #kategori a")
+    .forEach((el) => el.classList.remove("kategori-aktif"));
+  tombol.classList.add("kategori-aktif");
+
+  const daftar = blokKategori();
+  if (!daftar.length) return;
+
+  daftar.forEach(({ nama, blok }) => {
+    const tampil = pilihan === "Semua" || nama.includes(pilihan);
+    blok.style.display = tampil ? "" : "none";
+    if (tampil) {
+      blok.classList.remove("menu-muncul");
+      void blok.offsetWidth;
+      blok.classList.add("menu-muncul");
+    }
+  });
+
+  // Langsung lompat ke menunya
+  const target = pilihan === "Semua"
+    ? document.getElementById("menu-container")
+    : daftar.find(({ nama }) => nama.includes(pilihan))?.blok;
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+});
 </script>
 <style>
-@media(max-width:768px){
-  .kategori-scroll{
-    display:flex !important;
-    flex-wrap:nowrap !important;
-    overflow-x:auto !important;
-    overflow-y:hidden !important;
-    gap:10px !important;
-    padding:4px 16px 12px !important;
-    margin-left:-16px !important;
-    margin-right:-16px !important;
-    scrollbar-width:none !important;
-    -webkit-overflow-scrolling:touch !important;
-    scroll-snap-type:x proximity !important;
+.sheet-overlay{
+  position:fixed; inset:0; background:rgba(10,15,40,.55);
+  z-index:10000; display:none;
+}
+.sheet-overlay.tampil{ display:block; }
+.sheet-menu{
+  position:fixed; left:50%; bottom:0; z-index:10001;
+  width:min(520px, 100vw); max-height:92vh; overflow-y:auto;
+  background:#fff; border-radius:24px 24px 0 0;
+  transform:translate(-50%, 105%);
+  transition:transform .35s ease;
+  font-family:"Baloo 2", sans-serif;
+}
+.sheet-menu.tampil{ transform:translate(-50%, 0); }
+.sheet-foto{ position:relative; }
+.sheet-foto img{ width:100%; height:230px; object-fit:cover; display:block; }
+.sheet-tutup{
+  position:absolute; top:14px; left:14px;
+  width:42px; height:42px; border-radius:50%; border:none;
+  background:#fff; font-size:19px; cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,.18);
+}
+.sheet-isi{ padding:18px 20px 96px; }
+.sheet-judul{ display:flex; justify-content:space-between; gap:14px; align-items:start; }
+.sheet-judul h3{ margin:0; font-size:22px; color:#17204a; }
+.sheet-harga{ color:#1226b8; font-weight:800; font-size:19px; white-space:nowrap; }
+.baris-opsi{
+  display:flex; align-items:center; gap:12px;
+  padding:13px 0; border-bottom:1px solid #eef0f7;
+}
+.baris-opsi > span{ width:74px; font-weight:700; color:#17204a; flex-shrink:0; }
+.grup-opsi{ display:flex; gap:8px; flex-wrap:wrap; }
+.opsi{
+  border:2px solid transparent; background:#f3f5fb; color:#7a8199;
+  padding:8px 16px; border-radius:10px; font-weight:700;
+  font-family:inherit; cursor:pointer;
+}
+.opsi.aktif{ border-color:#1226b8; background:#fff; color:#17204a; }
+.opsi:disabled{ opacity:.35; cursor:not-allowed; }
+.sheet-note{
+  width:100%; box-sizing:border-box; margin-top:16px;
+  border:2px solid #eef0f7; border-radius:14px; padding:13px;
+  font-family:inherit; font-size:15px; resize:none;
+}
+.sheet-bawah{
+  position:sticky; bottom:0; background:#fff;
+  display:flex; gap:12px; padding:14px 20px 20px;
+  border-top:1px solid #eef0f7; margin:0 -20px -96px;
+}
+.atur-jumlah{
+  display:flex; align-items:center; border:2px solid #e3e7f2;
+  border-radius:12px; overflow:hidden; flex-shrink:0;
+}
+.atur-jumlah button{
+  width:42px; height:50px; border:none; background:#fff;
+  font-size:20px; cursor:pointer; color:#1226b8; font-weight:800;
+}
+.atur-jumlah b{ width:34px; text-align:center; }
+.tombol-keranjang{
+  flex:1; border:none; border-radius:12px; cursor:pointer;
+  background:#1226b8; color:#fff; font-family:inherit;
+  font-size:17px; font-weight:800;
+}
+</style>
+
+<div class="sheet-overlay" id="sheetOverlay"></div>
+<div class="sheet-menu" id="sheetMenu">
+  <div class="sheet-foto">
+    <img id="sheetFoto" alt="">
+    <button class="sheet-tutup" id="sheetTutup" type="button">←</button>
+  </div>
+  <div class="sheet-isi">
+    <div class="sheet-judul">
+      <h3 id="sheetNama">Menu</h3>
+      <div class="sheet-harga" id="sheetHarga">Rp 0</div>
+    </div>
+
+    <div class="baris-opsi"><span>Suhu</span>
+      <div class="grup-opsi" data-grup="suhu">
+        <button class="opsi aktif" type="button">Ice</button>
+        <button class="opsi" type="button">Hot</button>
+      </div>
+    </div>
+    <div class="baris-opsi"><span>Gula</span>
+      <div class="grup-opsi" data-grup="gula">
+        <button class="opsi aktif" type="button">Normal</button>
+        <button class="opsi" type="button">Less Sugar</button>
+        <button class="opsi" type="button">No Sugar</button>
+      </div>
+    </div>
+    <div class="baris-opsi"><span>Es</span>
+      <div class="grup-opsi" data-grup="es">
+        <button class="opsi aktif" type="button">Normal</button>
+        <button class="opsi" type="button">Less Ice</button>
+        <button class="opsi" type="button">No Ice</button>
+      </div>
+    </div>
+    <div class="baris-opsi"><span>Extra</span>
+      <div class="grup-opsi">
+        <button class="opsi" id="opsiExtraShot" type="button">Extra Shot +Rp5.000</button>
+      </div>
+    </div>
+
+    <textarea class="sheet-note" id="sheetNote" rows="2"
+      placeholder="Note buat barista, contoh: gulanya dikit aja ya"></textarea>
+
+    <div class="sheet-bawah">
+      <div class="atur-jumlah">
+        <button id="jumlahKurang" type="button">−</button>
+        <b id="jumlahMenu">1</b>
+        <button id="jumlahTambah" type="button">+</button>
+      </div>
+      <button class="tombol-keranjang" id="masukKeranjang" type="button">
+        Keranjang Rp 0
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+let menuDipilih = { nama: "", harga: 0, jumlah: 1, extraShot: false };
+
+const sheet = document.getElementById("sheetMenu");
+const overlaySheet = document.getElementById("sheetOverlay");
+
+function formatRupiah(angka){
+  return "Rp " + angka.toLocaleString("id-ID");
+}
+function totalSheet(){
+  return (menuDipilih.harga + (menuDipilih.extraShot ? 5000 : 0)) * menuDipilih.jumlah;
+}
+function gambarSheet(){
+  document.getElementById("jumlahMenu").textContent = menuDipilih.jumlah;
+  document.getElementById("masukKeranjang").textContent =
+    "Keranjang " + formatRupiah(totalSheet());
+}
+function tutupSheet(){
+  sheet.classList.remove("tampil");
+  overlaySheet.classList.remove("tampil");
+}
+document.getElementById("sheetTutup").onclick = tutupSheet;
+overlaySheet.onclick = tutupSheet;
+
+// Pilihan opsi: satu grup cuma boleh satu yang aktif
+document.querySelectorAll(".grup-opsi[data-grup]").forEach((grup) => {
+  grup.addEventListener("click", (e) => {
+    const tombol = e.target.closest(".opsi");
+    if (!tombol || tombol.disabled) return;
+    grup.querySelectorAll(".opsi").forEach((o) => o.classList.remove("aktif"));
+    tombol.classList.add("aktif");
+
+    // Kalo Hot, opsi Es mati
+    if (grup.dataset.grup === "suhu") {
+      const hot = tombol.textContent.trim() === "Hot";
+      document.querySelectorAll("[data-grup='es'] .opsi")
+        .forEach((o) => o.disabled = hot);
+    }
+  });
+});
+
+document.getElementById("opsiExtraShot").onclick = (e) => {
+  menuDipilih.extraShot = !menuDipilih.extraShot;
+  e.currentTarget.classList.toggle("aktif", menuDipilih.extraShot);
+  gambarSheet();
+};
+document.getElementById("jumlahTambah").onclick = () => {
+  menuDipilih.jumlah++;
+  gambarSheet();
+};
+document.getElementById("jumlahKurang").onclick = () => {
+  if (menuDipilih.jumlah > 1) menuDipilih.jumlah--;
+  gambarSheet();
+};
+
+// Klik tombol tambah di kartu menu: buka sheet, jangan langsung masuk keranjang
+document.addEventListener("click", (e) => {
+  const tombol = e.target.closest("button, a");
+  if (!tombol || tombol.closest(".sheet-menu")) return;
+  const teks = tombol.textContent.trim();
+  if (!(teks === "+" || /tambah/i.test(teks))) return;
+
+  let kartu = tombol;
+  for (let i = 0; i < 6 && kartu.parentElement; i++) {
+    kartu = kartu.parentElement;
+    if (kartu.querySelector("img")) break;
   }
-  .kategori-scroll::-webkit-scrollbar{display:none !important}
-  .kategori-scroll a,
-  .kategori-scroll button{
-    flex:0 0 auto !important;
-    white-space:nowrap !important;
-    scroll-snap-align:start !important;
+  const nama = (kartu.querySelector("h3, h4")?.textContent || "Menu").trim();
+  const hargaTeks = kartu.textContent.match(/Rp\s?([\d.]+)/);
+  const harga = hargaTeks ? Number(hargaTeks[1].replace(/\./g, "")) : 0;
+
+  menuDipilih = { nama, harga, jumlah: 1, extraShot: false };
+  document.getElementById("sheetNama").textContent = nama;
+  document.getElementById("sheetHarga").textContent = formatRupiah(harga);
+  document.getElementById("sheetFoto").src = kartu.querySelector("img")?.src || "";
+  document.getElementById("sheetNote").value = "";
+  document.getElementById("opsiExtraShot").classList.remove("aktif");
+  document.querySelectorAll("[data-grup='es'] .opsi")
+    .forEach((o) => o.disabled = false);
+  gambarSheet();
+
+  sheet.classList.add("tampil");
+  overlaySheet.classList.add("tampil");
+}, true);
+
+// Konfirmasi: masukin ke keranjang lengkap sama opsinya
+document.getElementById("masukKeranjang").onclick = () => {
+  const ambil = (grup) =>
+    document.querySelector(`[data-grup='${grup}'] .opsi.aktif`)?.textContent.trim();
+  const suhu = ambil("suhu");
+  const rincian = [
+    suhu,
+    ambil("gula"),
+    suhu === "Hot" ? null : ambil("es"),
+    menuDipilih.extraShot ? "Extra Shot" : null,
+    document.getElementById("sheetNote").value.trim() || null
+  ].filter(Boolean).join(", ");
+
+  const isiKeranjang = document.getElementById("cart-items");
+  if (isiKeranjang.textContent.trim() === "Masih kosong") isiKeranjang.innerHTML = "";
+  const baris = document.createElement("div");
+  baris.innerHTML =
+    `<b>${menuDipilih.jumlah}x ${menuDipilih.nama}</b><br>` +
+    `<small>${rincian}</small><br>${formatRupiah(totalSheet())}`;
+  baris.style.cssText = "padding:10px 0;border-bottom:1px solid #eef0f7";
+  isiKeranjang.appendChild(baris);
+
+  const jumlahBar = document.getElementById("cart-count");
+  jumlahBar.textContent = Number(jumlahBar.textContent || 0) + menuDipilih.jumlah;
+  const totalBar = document.getElementById("cart-total-bar");
+  totalBar.textContent =
+    (Number(totalBar.textContent.replace(/\./g, "") || 0) + totalSheet())
+      .toLocaleString("id-ID");
+  document.getElementById("cart-total").textContent = totalBar.textContent;
+
+  tutupSheet();
+  tampilNotif(menuDipilih.nama + " masuk keranjang");
+};
+</script>
+<style>
+.sheet-sembunyi{ display:none !important; }
+</style>
+
+<script>
+// Tambahin baris opsi khusus makanan ke sheet
+const barisNote = document.getElementById("sheetNote");
+barisNote.insertAdjacentHTML("beforebegin", `
+  <div class="baris-opsi sheet-sembunyi" id="barisUkuran"><span>Ukuran</span>
+    <div class="grup-opsi" data-grup="ukuran">
+      <button class="opsi aktif" type="button">Reguler</button>
+      <button class="opsi" type="button">Large +Rp5.000</button>
+    </div>
+  </div>
+  <div class="baris-opsi sheet-sembunyi" id="barisTambahanMakanan"><span>Tambahan</span>
+    <div class="grup-opsi">
+      <button class="opsi opsi-makanan" type="button">Sambal Pisah</button>
+      <button class="opsi opsi-makanan" type="button">Sedikit Nasi</button>
+      <button class="opsi opsi-makanan" type="button">Extra Sambal +Rp2.000</button>
+    </div>
+  </div>
+`);
+
+let tipeMenu = "minuman"; // minuman | brunch | nasi
+
+// Opsi makanan bisa dipilih lebih dari satu
+document.querySelectorAll(".opsi-makanan").forEach((tombol) => {
+  tombol.onclick = () => {
+    tombol.classList.toggle("aktif");
+    gambarSheet();
+  };
+});
+document.querySelector("[data-grup='ukuran']").addEventListener("click", () => {
+  setTimeout(gambarSheet, 0);
+});
+
+// Total ngitung ukuran Large dan Extra Sambal juga
+const totalSheetAsli = totalSheet;
+totalSheet = function(){
+  let total = totalSheetAsli();
+  const ukuran = document.querySelector("[data-grup='ukuran'] .opsi.aktif");
+  if (tipeMenu === "nasi" && ukuran?.textContent.includes("Large")) {
+    total += 10000 * menuDipilih.jumlah;
   }
+  const extraSambal = [...document.querySelectorAll(".opsi-makanan.aktif")]
+    .some((o) => o.textContent.includes("Extra Sambal"));
+  if (tipeMenu === "nasi" && extraSambal) {
+    total += 2000 * menuDipilih.jumlah;
+  }
+  return total;
+};
+
+// Pas sheet kebuka, atur opsi sesuai tipe menunya
+document.addEventListener("click", (e) => {
+  const tombol = e.target.closest("button, a");
+  if (!tombol || tombol.closest(".sheet-menu")) return;
+  const teks = tombol.textContent.trim();
+  if (!(teks === "+" || /tambah/i.test(teks))) return;
+
+  setTimeout(() => {
+    const nama = document.getElementById("sheetNama").textContent.toLowerCase();
+
+    // Nasi Ayam dicek duluan, sebelum brunch
+    if (nama.includes("nasi ayam")) tipeMenu = "nasi";
+    else if (/pao|dimsum|brunch|roti|toast|sandwich|kentang|fries/.test(nama)) tipeMenu = "brunch";
+    else tipeMenu = "minuman";
+
+    const barisMinuman = [...document.querySelectorAll(".baris-opsi")]
+      .filter((b) => ["Suhu", "Gula", "Es", "Extra"]
+        .includes(b.querySelector("span")?.textContent.trim()));
+
+    barisMinuman.forEach((b) =>
+      b.classList.toggle("sheet-sembunyi", tipeMenu !== "minuman"));
+    document.getElementById("barisUkuran")
+      .classList.toggle("sheet-sembunyi", tipeMenu !== "nasi");
+    document.getElementById("barisTambahanMakanan")
+      .classList.toggle("sheet-sembunyi", tipeMenu !== "nasi");
+
+    // Reset pilihan makanan tiap buka sheet
+    document.querySelectorAll(".opsi-makanan")
+      .forEach((o) => o.classList.remove("aktif"));
+    document.querySelectorAll("[data-grup='ukuran'] .opsi")
+      .forEach((o, i) => o.classList.toggle("aktif", i === 0));
+
+    gambarSheet();
+  }, 0);
+}, true);
+
+// Konfirmasi keranjang, rincian sesuai tipe
+document.getElementById("masukKeranjang").onclick = () => {
+  const ambil = (grup) =>
+    document.querySelector(`[data-grup='${grup}'] .opsi.aktif`)?.textContent.trim();
+  const note = document.getElementById("sheetNote").value.trim() || null;
+  let rincian = "";
+
+  if (tipeMenu === "minuman") {
+    const suhu = ambil("suhu");
+    rincian = [
+      suhu, ambil("gula"),
+      suhu === "Hot" ? null : ambil("es"),
+      menuDipilih.extraShot ? "Extra Shot" : null, note
+    ].filter(Boolean).join(", ");
+  } else if (tipeMenu === "nasi") {
+    rincian = [
+      ambil("ukuran")?.replace(" +Rp5.000", ""),
+      ...[...document.querySelectorAll(".opsi-makanan.aktif")]
+        .map((o) => o.textContent.replace(" +Rp2.000", "").trim()),
+      note
+    ].filter(Boolean).join(", ");
+  } else {
+    rincian = note || "";
+  }
+
+  const isiKeranjang = document.getElementById("cart-items");
+  if (isiKeranjang.textContent.trim() === "Masih kosong") isiKeranjang.innerHTML = "";
+  const baris = document.createElement("div");
+  baris.innerHTML =
+    `<b>${menuDipilih.jumlah}x ${menuDipilih.nama}</b>` +
+    (rincian ? `<br><small>${rincian}</small>` : "") +
+    `<br>${formatRupiah(totalSheet())}`;
+  baris.style.cssText = "padding:10px 0;border-bottom:1px solid #eef0f7";
+  isiKeranjang.appendChild(baris);
+
+  const jumlahBar = document.getElementById("cart-count");
+  jumlahBar.textContent = Number(jumlahBar.textContent || 0) + menuDipilih.jumlah;
+  const totalBar = document.getElementById("cart-total-bar");
+  totalBar.textContent =
+    (Number(totalBar.textContent.replace(/\./g, "") || 0) + totalSheet())
+      .toLocaleString("id-ID");
+  document.getElementById("cart-total").textContent = totalBar.textContent;
+
+  tutupSheet();
+  tampilNotif(menuDipilih.nama + " masuk keranjang");
+};
+</script>
+<script>
+function hilanginDropdownNasi(){
+  document.querySelectorAll("#menu-container select").forEach((dropdown) => {
+    const isi = dropdown.textContent;
+    if (!/Reguler|Large/.test(isi)) return;
+
+    // Cek ini kartu Nasi Ayam atau bukan
+    let kartu = dropdown;
+    for (let i = 0; i < 6 && kartu.parentElement; i++) {
+      kartu = kartu.parentElement;
+      if (kartu.querySelector("img")) break;
+    }
+    if (!/nasi ayam/i.test(kartu.textContent)) return;
+
+    dropdown.style.setProperty("display", "none", "important");
+  });
+}
+hilanginDropdownNasi();
+
+// Menu dirender script.js belakangan, jadi pantau sekali tiap ada kartu baru
+new MutationObserver(hilanginDropdownNasi)
+  .observe(document.getElementById("menu-container"), {
+    childList: true, subtree: true
+  });
+
+// Samain harga Large di sheet sama harga aslinya:
+// Reguler Rp18.000, Large Rp28.000, jadi selisihnya Rp10.000
+document.querySelectorAll("[data-grup='ukuran'] .opsi").forEach((opsi) => {
+  if (opsi.textContent.includes("Large")) {
+    opsi.textContent = "Large +Rp10.000";
+  }
+});
+</script>
+<script>
+// Kasih pendengar klik ke grup Ukuran yang kemarin ketinggalan
+const grupUkuran = document.querySelector("[data-grup='ukuran']");
+if (grupUkuran) {
+  grupUkuran.addEventListener("click", (e) => {
+    const tombol = e.target.closest(".opsi");
+    if (!tombol) return;
+    grupUkuran.querySelectorAll(".opsi")
+      .forEach((o) => o.classList.remove("aktif"));
+    tombol.classList.add("aktif");
+    gambarSheet();
+  });
+}
+</script>
+<style>
+.halaman-loyalty{
+  position:fixed; inset:0; z-index:10002; background:#f4f6ff;
+  overflow-y:auto; display:none; font-family:"Baloo 2", sans-serif;
+}
+.halaman-loyalty.tampil{ display:block; }
+.loyalty-atas{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 20px;
+}
+.loyalty-atas h2{ margin:0; color:#17204a; font-size:21px; }
+.loyalty-kembali{
+  width:42px; height:42px; border-radius:50%; border:none;
+  background:#fff; font-size:19px; cursor:pointer;
+  box-shadow:0 6px 18px rgba(18,38,184,.14);
+}
+.loyalty-skor{
+  display:flex; justify-content:center; gap:56px; text-align:center;
+  padding:6px 20px 0;
+}
+.loyalty-skor small{ letter-spacing:2px; color:#7a8199; font-weight:700; }
+.loyalty-skor b{ display:block; font-size:27px; color:#1226b8; }
+.loyalty-skor .target b{ color:#17204a; }
+.loyalty-perahu{ text-align:center; padding:22px 20px 4px; }
+.loyalty-progress{ text-align:center; color:#17204a; padding:0 24px; }
+.loyalty-progress b{ color:#1226b8; }
+.loyalty-progress p{ color:#7a8199; margin:6px 0 0; }
+.loyalty-butuh{ text-align:center; margin:26px 20px 14px; color:#17204a; }
+.loyalty-level{
+  display:flex; justify-content:space-between; align-items:start;
+  padding:0 18px; position:relative;
+}
+.loyalty-level::before{
+  content:""; position:absolute; top:21px; left:52px; right:52px;
+  height:3px; background:#dbe1f5;
+}
+.loyalty-level .isi-garis{
+  position:absolute; top:21px; left:52px; height:3px; background:#1226b8;
+}
+.level-satu{ text-align:center; width:64px; position:relative; z-index:1; }
+.level-satu .lingkaran{
+  width:42px; height:42px; margin:0 auto; border-radius:50%;
+  background:#dbe1f5; color:#fff; display:flex;
+  align-items:center; justify-content:center; font-size:18px;
+}
+.level-satu.selesai .lingkaran{ background:#1226b8; }
+.level-satu.sekarang .lingkaran{
+  background:#1226b8; box-shadow:0 0 0 5px #fff, 0 0 0 7px #1226b8;
+}
+.level-satu small{ display:block; margin-top:8px; font-weight:700; color:#17204a; }
+.level-satu.belum small{ color:#a7adc2; }
+.loyalty-share{
+  display:block; width:calc(100% - 40px); margin:24px 20px 0;
+  padding:15px; border:2px solid #1226b8; border-radius:14px;
+  background:#fff; color:#1226b8; font-family:inherit;
+  font-size:16px; font-weight:800; cursor:pointer;
+}
+.loyalty-benefit{ padding:26px 20px 8px; }
+.loyalty-benefit h3{ text-align:center; color:#17204a; margin:0 0 14px; }
+.benefit-baris{
+  display:flex; gap:12px; overflow-x:auto; padding-bottom:8px;
+}
+.benefit-kartu{
+  flex:0 0 132px; background:#fff; border-radius:16px;
+  padding:16px 12px; text-align:center;
+  box-shadow:0 8px 20px rgba(18,38,184,.08);
+}
+.benefit-kartu .ikon{ font-size:26px; }
+.benefit-kartu b{ display:block; color:#c99a2e; margin:8px 0 4px; }
+.benefit-kartu small{ color:#7a8199; }
+.loyalty-pesan{
+  display:block; width:calc(100% - 40px); margin:18px 20px 34px;
+  padding:17px; border:none; border-radius:14px;
+  background:#1226b8; color:#fff; font-family:inherit;
+  font-size:17px; font-weight:800; cursor:pointer;
+}
+</style>
+
+<div class="halaman-loyalty" id="halamanLoyalty">
+  <div class="loyalty-atas">
+    <button class="loyalty-kembali" id="loyaltyKembali" type="button">←</button>
+    <h2>Latin Loyalty</h2>
+    <span style="width:42px"></span>
+  </div>
+
+  <div class="loyalty-skor">
+    <div><small>⚡ ENERGI</small><b id="poinEnergi">480</b></div>
+    <div class="target"><small>🎯 TARGET</small><b>1200</b></div>
+  </div>
+
+  <div class="loyalty-perahu">
+    <svg width="190" height="145" viewBox="0 0 120 90" fill="none">
+      <defs>
+        <clipPath id="isiPerahu">
+          <rect id="tinggiIsi" x="0" y="54" width="120" height="90"></rect>
+        </clipPath>
+      </defs>
+      <path d="M6 48 L58 12 L112 48 L92 82 L24 82 Z" fill="#dbe1f5"/>
+      <g clip-path="url(#isiPerahu)">
+        <path d="M6 48 L58 12 L112 48 L92 82 L24 82 Z" fill="#1226b8"/>
+      </g>
+      <path d="M6 48 L60 60 L112 48 M58 12 L60 60 L58 82 M24 82 L60 60 L92 82"
+        stroke="#0a1f8f" stroke-width="4" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div class="loyalty-progress">
+    Progress Energi Lo <b id="persenEnergi">40%</b>
+    <p>Tiap pesanan senilai <b>Rp5.000</b> dapat 1 Energi</p>
+  </div>
+
+  <p class="loyalty-butuh" id="butuhEnergi"></p>
+
+  <div class="loyalty-level" id="loyaltyLevel">
+    <div class="isi-garis" id="garisLevel"></div>
+  </div>
+
+  <button class="loyalty-share" id="loyaltyShare" type="button">⬆ Share Status</button>
+
+  <div class="loyalty-benefit">
+    <h3 id="judulBenefit">Benefit Kapten</h3>
+    <div class="benefit-baris">
+      <div class="benefit-kartu"><div class="ikon">🪙</div><b>Cashback 15%</b><small>Karena lo udah sejauh ini berlayar</small></div>
+      <div class="benefit-kartu"><div class="ikon">🎟️</div><b>Tiap Bulan</b><small>Diskon Rp5.000</small></div>
+      <div class="benefit-kartu"><div class="ikon">☕</div><b>Minuman Gratis</b><small>Di bulan ulang tahun lo</small></div>
+      <div class="benefit-kartu"><div class="ikon">⛵</div><b>Prioritas Antre</b><small>Pesanan lo didahulukan</small></div>
+    </div>
+  </div>
+
+  <button class="loyalty-pesan" id="loyaltyPesan" type="button">Pesan Sekarang</button>
+</div>
+
+<script>
+const LEVEL_LATIN = [
+  { nama: "Dermaga", poin: 0 },
+  { nama: "Berlayar", poin: 150 },
+  { nama: "Angin Buritan", poin: 350 },
+  { nama: "Kapten", poin: 480 },
+  { nama: "Nahkoda", poin: 1200 }
+];
+const POIN_SAYA = Number(localStorage.getItem("energiLatin") || 480);
+const TARGET_POIN = 1200;
+
+function gambarLoyalty(){
+  const persen = Math.min(100, Math.round(POIN_SAYA / TARGET_POIN * 100));
+  document.getElementById("poinEnergi").textContent = POIN_SAYA;
+  document.getElementById("persenEnergi").textContent = persen + "%";
+  document.getElementById("tinggiIsi")
+    .setAttribute("y", 90 - 90 * persen / 100);
+
+  const sekarang = [...LEVEL_LATIN].reverse()
+    .find((level) => POIN_SAYA >= level.poin);
+  const berikutnya = LEVEL_LATIN.find((level) => POIN_SAYA < level.poin);
+  document.getElementById("butuhEnergi").innerHTML = berikutnya
+    ? `Butuh <b>${berikutnya.poin - POIN_SAYA} Energi</b> menuju <b>${berikutnya.nama}</b>`
+    : "Lo udah jadi <b>Nahkoda</b>. Lautan ini punya lo.";
+  document.getElementById("judulBenefit").textContent =
+    "Benefit " + sekarang.nama;
+
+  const wadah = document.getElementById("loyaltyLevel");
+  wadah.querySelectorAll(".level-satu").forEach((el) => el.remove());
+  LEVEL_LATIN.forEach((level) => {
+    const status = level.nama === sekarang.nama ? "sekarang"
+      : POIN_SAYA >= level.poin ? "selesai" : "belum";
+    wadah.insertAdjacentHTML("beforeend", `
+      <div class="level-satu ${status}">
+        <div class="lingkaran">⛵</div>
+        <small>${level.nama}</small>
+      </div>`);
+  });
+  const indeks = LEVEL_LATIN.indexOf(sekarang);
+  document.getElementById("garisLevel").style.width =
+    `calc(${(indeks / (LEVEL_LATIN.length - 1)) * 100}% - 52px)`;
+}
+gambarLoyalty();
+
+// Tombol Masuk pojok kanan atas jadi tombol Loyalty ikon perahu
+const tombolMasuk = document.querySelector(".icon-btn");
+if (tombolMasuk) {
+  tombolMasuk.innerHTML = `
+    <svg width="20" height="16" viewBox="0 0 120 90" fill="none"
+      style="vertical-align:-3px;margin-right:6px">
+      <path d="M6 48 L58 12 L112 48 L92 82 L24 82 Z" fill="currentColor"/>
+    </svg>Loyalty`;
+  tombolMasuk.onclick = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    document.getElementById("halamanLoyalty").classList.add("tampil");
+    window.scrollTo(0, 0);
+  };
+}
+
+document.getElementById("loyaltyKembali").onclick = () =>
+  document.getElementById("halamanLoyalty").classList.remove("tampil");
+document.getElementById("loyaltyPesan").onclick = () =>
+  document.getElementById("halamanLoyalty").classList.remove("tampil");
+document.getElementById("loyaltyShare").onclick = async () => {
+  const teks = `Energi gue di Latin Coffee udah ${POIN_SAYA}, lagi menuju Nahkoda ⛵`;
+  if (navigator.share) {
+    try { await navigator.share({ title: "Latin Loyalty", text: teks }); } catch(e) {}
+  } else {
+    await navigator.clipboard.writeText(teks);
+    tampilNotif("Status loyalty kesalin, tinggal paste");
+  }
+};
+</script>
+<style>
+/* Loyalty: rapih di HP, warna flat, tanpa gradient */
+.halaman-loyalty{ background:#f4f6ff; }
+.loyalty-skor{ gap:0; justify-content:space-around; }
+.loyalty-perahu svg{ width:min(170px, 46vw); height:auto; }
+.loyalty-level{ padding:0 10px; }
+.level-satu{ width:19%; }
+.level-satu small{ font-size:11px; line-height:1.25; }
+.level-satu .lingkaran{ width:38px; height:38px; }
+.loyalty-level::before{ top:19px; left:12%; right:12%; }
+.loyalty-level .isi-garis{ top:19px; left:12%; }
+.benefit-kartu{ flex:0 0 128px; }
+.benefit-kartu .ikon svg{ display:block; margin:0 auto; }
+@media(max-width:480px){
+  .loyalty-atas{ padding:14px 16px; }
+  .loyalty-atas h2{ font-size:19px; }
+  .loyalty-skor b{ font-size:24px; }
+  .loyalty-share, .loyalty-pesan{ width:calc(100% - 32px); margin-left:16px; margin-right:16px; }
+  .loyalty-benefit{ padding:22px 16px 4px; }
 }
 </style>
 
 <script>
-const tombolSemua = [...document.querySelectorAll("a, button")]
-  .find((el) => el.textContent.trim() === "Semua");
-if (tombolSemua) {
-  tombolSemua.parentElement.classList.add("kategori-scroll");
+// Buang semua emot di halaman loyalty, ganti ikon perahu SVG
+const ikonPerahu = `
+  <svg width="20" height="16" viewBox="0 0 120 90" fill="none">
+    <path d="M6 48 L58 12 L112 48 L92 82 L24 82 Z" fill="currentColor"/>
+  </svg>`;
+
+document.querySelectorAll(".halaman-loyalty small").forEach((el) => {
+  el.textContent = el.textContent
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "")
+    .trim();
+});
+document.querySelectorAll(".level-satu .lingkaran").forEach((el) => {
+  el.innerHTML = ikonPerahu;
+});
+document.querySelectorAll(".benefit-kartu .ikon").forEach((el) => {
+  el.innerHTML = `
+    <svg width="34" height="27" viewBox="0 0 120 90" fill="none">
+      <path d="M6 48 L58 12 L112 48 L92 82 L24 82 Z" fill="#1226b8"/>
+      <path d="M6 48 L60 60 L112 48 M58 12 L60 60 L58 82 M24 82 L60 60 L92 82"
+        stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+    </svg>`;
+});
+const tombolShare = document.getElementById("loyaltyShare");
+if (tombolShare) tombolShare.textContent = "Share Status";
+
+// Teks share juga tanpa emot
+document.getElementById("loyaltyShare").onclick = async () => {
+  const teks = "Energi gue di Latin Coffee udah " + POIN_SAYA + ", lagi menuju Nahkoda";
+  if (navigator.share) {
+    try { await navigator.share({ title: "Latin Loyalty", text: teks }); } catch(e) {}
+  } else {
+    await navigator.clipboard.writeText(teks);
+    tampilNotif("Status loyalty kesalin, tinggal paste");
+  }
+};
+</script>
+<style>
+/* Perahu mengambang */
+@keyframes perahuMengambang{
+  0%, 100%{ transform:translateY(0) rotate(-1.6deg); }
+  50%{ transform:translateY(-10px) rotate(1.6deg); }
+}
+.loyalty-perahu svg{
+  animation:perahuMengambang 3.2s ease-in-out infinite;
+  transform-origin:50% 78%;
+}
+/* Ombak di bawah perahu */
+.ombak-loyalty{
+  width:min(230px, 58vw); margin:-14px auto 0; overflow:hidden;
+  opacity:0;
+}
+.ombak-loyalty svg{ display:block; width:200%; height:22px; }
+@keyframes ombakJalan{
+  0%{ transform:translateX(0); }
+  100%{ transform:translateX(-50%); }
+}
+@keyframes ombakMuncul{
+  0%{ opacity:0; }
+  18%{ opacity:1; }
+  78%{ opacity:1; }
+  100%{ opacity:.45; }
+}
+.ombak-loyalty.jalan{
+  animation:ombakMuncul 2.6s ease forwards;
+}
+.ombak-loyalty.jalan svg{
+  animation:ombakJalan 2.6s linear;
+}
+/* Garis progress ngisi kayak loading */
+.loyalty-level .isi-garis{
+  transition:width 1.5s cubic-bezier(.4,0,.2,1);
+}
+/* Benefit rata tengah */
+.benefit-baris{
+  justify-content:center;
+  flex-wrap:wrap;
+  overflow-x:visible;
+}
+.loyalty-benefit h3{ text-align:center; }
+</style>
+
+<script>
+// Tambahin ombak di bawah perahu
+const wadahPerahu = document.querySelector(".loyalty-perahu");
+if (wadahPerahu && !document.querySelector(".ombak-loyalty")) {
+  wadahPerahu.insertAdjacentHTML("beforeend", `
+    <div class="ombak-loyalty" id="ombakLoyalty">
+      <svg viewBox="0 0 480 24" preserveAspectRatio="none">
+        <path d="M0 12 Q30 2 60 12 T120 12 T180 12 T240 12 T300 12 T360 12 T420 12 T480 12"
+          fill="none" stroke="#38b6e8" stroke-width="4" stroke-linecap="round"/>
+        <path d="M0 19 Q30 11 60 19 T120 19 T180 19 T240 19 T300 19 T360 19 T420 19 T480 19"
+          fill="none" stroke="#1226b8" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+      </svg>
+    </div>`);
+}
+
+function countingAngka(elemen, tujuan, durasi){
+  const mulai = performance.now();
+  function langkah(sekarang){
+    const jalan = Math.min(1, (sekarang - mulai) / durasi);
+    const halus = 1 - Math.pow(1 - jalan, 3);
+    elemen.textContent = Math.round(tujuan * halus);
+    if (jalan < 1) requestAnimationFrame(langkah);
+  }
+  requestAnimationFrame(langkah);
+}
+
+function animasiMasukLoyalty(){
+  // Angka counting dari 0
+  countingAngka(document.getElementById("poinEnergi"), POIN_SAYA, 1400);
+  const targetEl = document.querySelector(".loyalty-skor .target b");
+  if (targetEl) countingAngka(targetEl, TARGET_POIN, 1400);
+
+  // Ombak jalan sekilas
+  const ombak = document.getElementById("ombakLoyalty");
+  if (ombak) {
+    ombak.classList.remove("jalan");
+    void ombak.offsetWidth;
+    ombak.classList.add("jalan");
+  }
+
+  // Garis biru ngisi dari Dermaga sampai level sekarang
+  const garis = document.getElementById("garisLevel");
+  const sekarang = [...LEVEL_LATIN].reverse()
+    .find((level) => POIN_SAYA >= level.poin);
+  const indeks = LEVEL_LATIN.indexOf(sekarang);
+  const lebarAkhir = (indeks / (LEVEL_LATIN.length - 1)) * 76;
+  garis.style.width = "0%";
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      garis.style.width = lebarAkhir + "%";
+    });
+  });
+}
+
+// Jalan tiap halaman loyalty dibuka
+const tombolLoyalty = document.querySelector(".icon-btn");
+if (tombolLoyalty) {
+  tombolLoyalty.addEventListener("click", () => {
+    setTimeout(animasiMasukLoyalty, 60);
+  });
 }
 </script>
 <style>
-.button-diam{
-  animation:none !important;
-  transform:none !important;
-  transition:transform .3s ease, background .3s ease, color .3s ease, box-shadow .3s ease !important;
+/* Tombol silang keranjang yang proper */
+#cart-items button{
+  width:36px !important; height:36px !important;
+  border-radius:50% !important;
+  border:1.5px solid #e3e7f2 !important;
+  background:#fff !important; color:#c0392b !important;
+  font-size:16px !important; line-height:1 !important;
+  display:flex !important; align-items:center; justify-content:center;
+  cursor:pointer; flex-shrink:0; padding:0 !important;
 }
-.button-diam:hover{
-  transform:translateY(-3px) scale(1.04) !important;
-  box-shadow:0 10px 22px rgba(29,46,214,.25) !important;
-}
-.button-diam:active{
-  transform:translateY(0) scale(.98) !important;
+#cart-items button:active{ background:#fdecea !important; }
+.baris-keranjang{
+  display:flex; justify-content:space-between; align-items:center; gap:14px;
+  padding:12px 0; border-bottom:1px solid #eef0f7;
 }
 </style>
 
 <script>
-const teksButton = [
-  "Daftar Member",
-  "Daftar Akun",
-  "Semua",
-  "Latin Energy Series",
-  "Black Series",
-  "Non Coffee",
-  "Mocktail",
-  "Brunch"
+// Tahan klik tambah biar script.js ga ikut nambahin, cuma sheet yang kerja
+document.addEventListener("click", (e) => {
+  const tombol = e.target.closest("button, a");
+  if (!tombol || tombol.closest(".sheet-menu")) return;
+  const teks = tombol.textContent.trim();
+  if (teks === "+" || /tambah/i.test(teks)) {
+    e.stopPropagation();
+    e.preventDefault();
+  }
+}, true);
+
+// Konfirmasi keranjang: produk sama persis disatuin
+document.getElementById("masukKeranjang").onclick = () => {
+  const ambil = (grup) =>
+    document.querySelector(`[data-grup='${grup}'] .opsi.aktif`)?.textContent.trim();
+  const note = document.getElementById("sheetNote").value.trim() || null;
+  let rincian = "";
+
+  if (tipeMenu === "minuman") {
+    const suhu = ambil("suhu");
+    rincian = [
+      suhu, ambil("gula"),
+      suhu === "Hot" ? null : ambil("es"),
+      menuDipilih.extraShot ? "Extra Shot" : null, note
+    ].filter(Boolean).join(", ");
+  } else if (tipeMenu === "nasi") {
+    rincian = [
+      ambil("ukuran")?.replace(" +Rp10.000", ""),
+      ...[...document.querySelectorAll(".opsi-makanan.aktif")]
+        .map((o) => o.textContent.replace(" +Rp2.000", "").trim()),
+      note
+    ].filter(Boolean).join(", ");
+  } else {
+    rincian = note || "";
+  }
+
+  const hargaSatuan = totalSheet() / menuDipilih.jumlah;
+  const kunci = menuDipilih.nama + "|" + rincian;
+  const isiKeranjang = document.getElementById("cart-items");
+  if (isiKeranjang.textContent.trim() === "Masih kosong") isiKeranjang.innerHTML = "";
+
+  const sudahAda = isiKeranjang.querySelector(`[data-kunci="${CSS.escape(kunci)}"]`);
+  if (sudahAda) {
+    // Produk sama: quantity dan harga barisnya aja yang naik
+    const jumlahBaru = Number(sudahAda.dataset.jumlah) + menuDipilih.jumlah;
+    sudahAda.dataset.jumlah = jumlahBaru;
+    sudahAda.querySelector(".nama-baris").textContent =
+      jumlahBaru + "x " + menuDipilih.nama;
+    sudahAda.querySelector(".harga-baris").textContent =
+      formatRupiah(hargaSatuan * jumlahBaru);
+  } else {
+    const baris = document.createElement("div");
+    baris.className = "baris-keranjang";
+    baris.dataset.kunci = kunci;
+    baris.dataset.jumlah = menuDipilih.jumlah;
+    baris.dataset.hargaSatuan = hargaSatuan;
+    baris.innerHTML = `
+      <div>
+        <b class="nama-baris">${menuDipilih.jumlah}x ${menuDipilih.nama}</b>
+        ${rincian ? `<br><small>${rincian}</small>` : ""}
+        <br><span class="harga-baris">${formatRupiah(totalSheet())}</span>
+      </div>
+      <button type="button" aria-label="Hapus">×</button>`;
+    baris.querySelector("button").onclick = () => {
+      const jumlah = Number(baris.dataset.jumlah);
+      const harga = Number(baris.dataset.hargaSatuan) * jumlah;
+      baris.remove();
+      const jumlahBar = document.getElementById("cart-count");
+      jumlahBar.textContent = Math.max(0, Number(jumlahBar.textContent || 0) - jumlah);
+      const totalBar = document.getElementById("cart-total-bar");
+      totalBar.textContent =
+        Math.max(0, Number(totalBar.textContent.replace(/\./g, "") || 0) - harga)
+          .toLocaleString("id-ID");
+      document.getElementById("cart-total").textContent = totalBar.textContent;
+      if (!isiKeranjang.children.length) isiKeranjang.textContent = "Masih kosong";
+    };
+    isiKeranjang.appendChild(baris);
+  }
+
+  const jumlahBar = document.getElementById("cart-count");
+  jumlahBar.textContent = Number(jumlahBar.textContent || 0) + menuDipilih.jumlah;
+  const totalBar = document.getElementById("cart-total-bar");
+  totalBar.textContent =
+    (Number(totalBar.textContent.replace(/\./g, "") || 0) + totalSheet())
+      .toLocaleString("id-ID");
+  document.getElementById("cart-total").textContent = totalBar.textContent;
+
+  tutupSheet();
+  tampilNotif(menuDipilih.nama + " masuk keranjang");
+};
+</script>
+<style>
+#cart-bar{
+  display:flex !important;
+}
+</style>
+<style>
+.sheet-bayar{
+  position:fixed; left:50%; bottom:0; z-index:10003;
+  width:min(520px, 100vw); max-height:92vh; overflow-y:auto;
+  background:#fff; border-radius:24px 24px 0 0;
+  transform:translate(-50%, 105%); transition:transform .35s ease;
+  font-family:"Baloo 2", sans-serif; padding:20px;
+  box-sizing:border-box;
+}
+.sheet-bayar.tampil{ transform:translate(-50%, 0); }
+.sheet-bayar h3{ margin:0 0 4px; color:#17204a; font-size:21px; }
+.bayar-total{ color:#7a8199; margin-bottom:16px; }
+.bayar-total b{ color:#1226b8; font-size:19px; }
+.metode-bayar{
+  display:flex; justify-content:space-between; align-items:center;
+  width:100%; text-align:left; cursor:pointer;
+  border:2px solid #eef0f7; background:#fff; border-radius:14px;
+  padding:15px 16px; margin-bottom:10px;
+  font-family:inherit; font-size:16px; font-weight:700; color:#17204a;
+}
+.metode-bayar.aktif{ border-color:#1226b8; background:#f4f6ff; }
+.metode-bayar small{ display:block; color:#7a8199; font-weight:600; }
+.detail-bayar{
+  display:none; text-align:center; padding:18px 6px 6px;
+}
+.detail-bayar.tampil{ display:block; }
+.detail-bayar img{ width:220px; height:220px; }
+.nomor-va{
+  font-size:26px; font-weight:800; letter-spacing:2px;
+  color:#17204a; margin:10px 0;
+}
+.tombol-salin, .tombol-sudah-bayar{
+  width:100%; padding:15px; border-radius:12px; cursor:pointer;
+  font-family:inherit; font-size:16px; font-weight:800; margin-top:12px;
+}
+.tombol-salin{ border:2px solid #1226b8; background:#fff; color:#1226b8; }
+.tombol-sudah-bayar{ border:none; background:#1226b8; color:#fff; }
+.bayar-tutup{
+  float:right; width:38px; height:38px; border-radius:50%;
+  border:none; background:#f3f5fb; font-size:17px; cursor:pointer;
+}
+.hitung-mundur{ color:#c0392b; font-weight:700; }
+</style>
+
+<div class="sheet-bayar" id="sheetBayar">
+  <button class="bayar-tutup" id="bayarTutup" type="button">×</button>
+  <h3>Pembayaran</h3>
+  <div class="bayar-total">Total bayar <b id="bayarTotal">Rp 0</b></div>
+
+  <button class="metode-bayar" data-metode="qris" type="button">
+    <span>QRIS<small>Scan pake e-wallet atau m-banking apa aja</small></span><span>›</span>
+  </button>
+  <button class="metode-bayar" data-metode="BCA" type="button">
+    <span>Virtual Account BCA<small>Transfer dari m-BCA, ATM, KlikBCA</small></span><span>›</span>
+  </button>
+  <button class="metode-bayar" data-metode="BRI" type="button">
+    <span>Virtual Account BRI<small>Transfer dari BRImo, ATM BRI</small></span><span>›</span>
+  </button>
+  <button class="metode-bayar" data-metode="BNI" type="button">
+    <span>Virtual Account BNI<small>Transfer dari wondr, ATM BNI</small></span><span>›</span>
+  </button>
+  <button class="metode-bayar" data-metode="Mandiri" type="button">
+    <span>Virtual Account Mandiri<small>Transfer dari Livin, ATM Mandiri</small></span><span>›</span>
+  </button>
+
+  <div class="detail-bayar" id="detailQris">
+    <p>Scan QR ini buat bayar</p>
+    <img id="gambarQris" alt="QR pembayaran">
+    <p class="hitung-mundur" id="mundurQris"></p>
+  </div>
+
+  <div class="detail-bayar" id="detailVa">
+    <p>Nomor Virtual Account <b id="namaBankVa"></b></p>
+    <div class="nomor-va" id="nomorVa"></div>
+    <p class="hitung-mundur" id="mundurVa"></p>
+    <button class="tombol-salin" id="salinVa" type="button">Salin Nomor VA</button>
+  </div>
+
+  <button class="tombol-sudah-bayar" id="sudahBayar" type="button" style="display:none">
+    Saya Sudah Bayar
+  </button>
+</div>
+
+<script>
+const KODE_VA = { BCA: "8808", BRI: "88810", BNI: "988", Mandiri: "88908" };
+let totalBayar = 0;
+let timerMundur;
+
+function mulaiMundur(elemen){
+  clearInterval(timerMundur);
+  let sisa = 15 * 60;
+  function gambar(){
+    const menit = String(Math.floor(sisa / 60)).padStart(2, "0");
+    const detik = String(sisa % 60).padStart(2, "0");
+    elemen.textContent = "Selesaikan dalam " + menit + ":" + detik;
+    if (sisa > 0) sisa--;
+  }
+  gambar();
+  timerMundur = setInterval(gambar, 1000);
+}
+
+// Tombol Pesan Sekarang sekarang buka pembayaran, bukan langsung checkout
+document.querySelector(".btn-wa").onclick = (e) => {
+  e.preventDefault();
+  totalBayar = Number(
+    document.getElementById("cart-total").textContent.replace(/\./g, "") || 0);
+  if (!totalBayar) {
+    tampilNotif("Keranjang lo masih kosong");
+    return;
+  }
+  document.getElementById("bayarTotal").textContent = formatRupiah(totalBayar);
+  document.getElementById("sheetBayar").classList.add("tampil");
+  overlaySheet.classList.add("tampil");
+};
+
+document.getElementById("bayarTutup").onclick = () => {
+  document.getElementById("sheetBayar").classList.remove("tampil");
+  overlaySheet.classList.remove("tampil");
+  clearInterval(timerMundur);
+};
+
+document.querySelectorAll(".metode-bayar").forEach((tombol) => {
+  tombol.onclick = () => {
+    document.querySelectorAll(".metode-bayar")
+      .forEach((t) => t.classList.remove("aktif"));
+    tombol.classList.add("aktif");
+    document.getElementById("sudahBayar").style.display = "";
+
+    const metode = tombol.dataset.metode;
+    document.getElementById("detailQris")
+      .classList.toggle("tampil", metode === "qris");
+    document.getElementById("detailVa")
+      .classList.toggle("tampil", metode !== "qris");
+
+    if (metode === "qris") {
+      const isiQr = "LATIN COFFEE|TOTAL|" + totalBayar + "|" + Date.now();
+      document.getElementById("gambarQris").src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=440x440&data=" +
+        encodeURIComponent(isiQr);
+      mulaiMundur(document.getElementById("mundurQris"));
+    } else {
+      const nomor = KODE_VA[metode] +
+        String(Math.floor(1000000000 + Math.random() * 9000000000));
+      document.getElementById("namaBankVa").textContent = metode;
+      document.getElementById("nomorVa").textContent =
+        nomor.replace(/(\d{4})(?=\d)/g, "$1 ");
+      document.getElementById("salinVa").onclick = async () => {
+        await navigator.clipboard.writeText(nomor);
+        tampilNotif("Nomor VA kesalin");
+      };
+      mulaiMundur(document.getElementById("mundurVa"));
+    }
+  };
+});
+
+document.getElementById("sudahBayar").onclick = () => {
+  clearInterval(timerMundur);
+  document.getElementById("sheetBayar").classList.remove("tampil");
+  overlaySheet.classList.remove("tampil");
+
+  // Energi loyalty nambah, tiap Rp5.000 dapat 1
+  const tambahEnergi = Math.floor(totalBayar / 5000);
+  const energiBaru = POIN_SAYA + tambahEnergi;
+  localStorage.setItem("energiLatin", energiBaru);
+  tampilNotif("Pembayaran diterima. Energi lo nambah " + tambahEnergi);
+};
+</script>
+<style>
+.detail-ewallet{ display:none; padding:18px 6px 6px; text-align:left; }
+.detail-ewallet.tampil{ display:block; }
+.detail-ewallet label{ font-weight:700; color:#17204a; }
+.detail-ewallet input{
+  width:100%; box-sizing:border-box; margin-top:8px;
+  border:2px solid #eef0f7; border-radius:12px; padding:14px;
+  font-family:inherit; font-size:16px;
+}
+.detail-ewallet input:focus{ outline:none; border-color:#1226b8; }
+.detail-ewallet p{ color:#7a8199; margin:10px 0 0; }
+</style>
+
+<script>
+// Sisipin metode e-wallet setelah tombol QRIS
+const tombolQris = document.querySelector("[data-metode='qris']");
+const DAFTAR_EWALLET = [
+  ["DANA", "Bayar pake saldo DANA"],
+  ["OVO", "Bayar pake saldo OVO, konfirmasi di aplikasi"],
+  ["GoPay", "Bayar pake saldo GoPay"],
+  ["ShopeePay", "Bayar pake saldo ShopeePay"],
+  ["LinkAja", "Bayar pake saldo LinkAja"]
+];
+let penanda = tombolQris;
+DAFTAR_EWALLET.forEach(([nama, keterangan]) => {
+  const tombol = document.createElement("button");
+  tombol.className = "metode-bayar";
+  tombol.type = "button";
+  tombol.dataset.ewallet = nama;
+  tombol.innerHTML =
+    "<span>" + nama + "<small>" + keterangan + "</small></span><span>›</span>";
+  penanda.after(tombol);
+  penanda = tombol;
+});
+
+// Panel detail e-wallet, ditaruh setelah panel VA
+document.getElementById("detailVa").insertAdjacentHTML("afterend", `
+  <div class="detail-ewallet" id="detailEwallet">
+    <label for="nomorEwallet" id="labelEwallet">Nomor HP</label>
+    <input type="tel" id="nomorEwallet" inputmode="numeric"
+      placeholder="08xxxxxxxxxx" autocomplete="tel">
+    <p id="keteranganEwallet"></p>
+    <p class="hitung-mundur" id="mundurEwallet"></p>
+  </div>`);
+
+document.querySelectorAll("[data-ewallet]").forEach((tombol) => {
+  tombol.onclick = () => {
+    document.querySelectorAll(".metode-bayar")
+      .forEach((t) => t.classList.remove("aktif"));
+    tombol.classList.add("aktif");
+
+    document.getElementById("detailQris").classList.remove("tampil");
+    document.getElementById("detailVa").classList.remove("tampil");
+    document.getElementById("detailEwallet").classList.add("tampil");
+    document.getElementById("sudahBayar").style.display = "";
+
+    const nama = tombol.dataset.ewallet;
+    document.getElementById("labelEwallet").textContent =
+      "Nomor HP yang terdaftar di " + nama;
+    document.getElementById("keteranganEwallet").textContent =
+      nama === "OVO"
+        ? "Habis klik Saya Sudah Bayar, buka aplikasi OVO dan konfirmasi pembayarannya."
+        : "Lo akan diarahkan ke aplikasi " + nama + " buat menyelesaikan pembayaran.";
+    mulaiMundur(document.getElementById("mundurEwallet"));
+  };
+});
+
+// Metode lama diklik, panel e-wallet ikut sembunyi
+document.querySelectorAll(".metode-bayar:not([data-ewallet])").forEach((tombol) => {
+  tombol.addEventListener("click", () => {
+    document.getElementById("detailEwallet").classList.remove("tampil");
+  });
+});
+
+// Validasi nomor HP sebelum pembayaran diterima
+const sudahBayarAsli = document.getElementById("sudahBayar").onclick;
+document.getElementById("sudahBayar").onclick = () => {
+  const panelEwallet = document.getElementById("detailEwallet");
+  if (panelEwallet.classList.contains("tampil")) {
+    const nomor = document.getElementById("nomorEwallet").value
+      .replace(/[\s-]/g, "");
+    if (!/^08\d{8,12}$/.test(nomor)) {
+      tampilNotif("Nomor HP-nya belum bener, mulai dari 08 ya");
+      document.getElementById("nomorEwallet").focus();
+      return;
+    }
+  }
+  sudahBayarAsli();
+};
+</script>
+<style>
+/* Cabut batas 3 paket, sekarang bundling isinya lebih banyak */
+#bundle-track > *:nth-child(n+4){ display:block; }
+.bundling-head{
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+}
+.tombol-slide-bundling{ display:flex; gap:8px; flex-shrink:0; }
+.tombol-slide-bundling button{
+  width:42px; height:42px; border-radius:50%; cursor:pointer;
+  border:2px solid #1226b8; background:#fff; color:#1226b8;
+  font-size:19px; font-weight:800; line-height:1;
+}
+.tombol-slide-bundling button:active{ background:#1226b8; color:#fff; }
+.kartu-bundling-mahasiswa{
+  background:#1226b8; color:#fff; border-radius:18px;
+  padding:20px; box-sizing:border-box;
+  display:flex; flex-direction:column; gap:8px;
+}
+.kartu-bundling-mahasiswa .label{
+  align-self:flex-start; background:#fff; color:#1226b8;
+  font-size:12px; font-weight:800; letter-spacing:1px;
+  padding:4px 10px; border-radius:999px;
+}
+.kartu-bundling-mahasiswa h3{ margin:0; font-size:20px; }
+.kartu-bundling-mahasiswa p{ margin:0; color:#c9d2ff; flex:1; }
+.kartu-bundling-mahasiswa .baris-harga{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.kartu-bundling-mahasiswa .harga b{ font-size:19px; }
+.kartu-bundling-mahasiswa .harga s{ color:#93a3e8; margin-left:6px; }
+.kartu-bundling-mahasiswa .tambah-bundling{
+  width:44px; height:44px; border-radius:50%; border:none;
+  background:#fff; color:#1226b8; font-size:24px; font-weight:800;
+  cursor:pointer; line-height:1; flex-shrink:0;
+}
+</style>
+
+<script>
+const PAKET_MAHASISWA = [
+  {
+    nama: "Paket Anak Kos",
+    isi: "Latin Energy Kopi Susu sama Dimsum Ayam. Kenyang, melek, dompet aman.",
+    harga: 29000, hargaCoret: 36000
+  },
+  {
+    nama: "Paket Nugas Kelompok",
+    isi: "4 Latin Energy Kopi Susu buat satu meja. Deadline bareng, kopi bareng.",
+    harga: 59000, hargaCoret: 72000
+  },
+  {
+    nama: "Paket Tanggal Tua",
+    isi: "Black Series sama Pao. Tunjukin KTM, harga mahasiswa beneran.",
+    harga: 19000, hargaCoret: 26000
+  },
+  {
+    nama: "Paket Begadang Skripsi",
+    isi: "2 Black Series sama Nasi Ayam Sambal Matah. Buat yang revisinya ga kelar kelar.",
+    harga: 45000, hargaCoret: 56000
+  }
 ];
 
-document.querySelectorAll("a, button").forEach((el) => {
-  const teks = el.textContent.trim();
-  if (teksButton.some((t) => teks.includes(t))) {
-    el.classList.add("button-diam");
+function tambahPaketMahasiswa(){
+  const track = document.getElementById("bundle-track");
+  if (!track || track.querySelector(".kartu-bundling-mahasiswa")) return;
+
+  PAKET_MAHASISWA.forEach((paket) => {
+    const kartu = document.createElement("div");
+    kartu.className = "kartu-bundling-mahasiswa";
+    kartu.innerHTML = `
+      <span class="label">MAHASISWA</span>
+      <h3>${paket.nama}</h3>
+      <p>${paket.isi}</p>
+      <div class="baris-harga">
+        <span class="harga"><b>${formatRupiah(paket.harga)}</b><s>${formatRupiah(paket.hargaCoret)}</s></span>
+        <button class="tambah-bundling" type="button" aria-label="Tambah ${paket.nama}">+</button>
+      </div>`;
+    track.appendChild(kartu);
+  });
+}
+tambahPaketMahasiswa();
+new MutationObserver(tambahPaketMahasiswa).observe(
+  document.getElementById("bundle-track"), { childList: true });
+
+// Tombol panah buat geser slide bundling
+const kepalaBundling = document.querySelector(".bundling-head");
+if (kepalaBundling && !kepalaBundling.querySelector(".tombol-slide-bundling")) {
+  kepalaBundling.insertAdjacentHTML("beforeend", `
+    <div class="tombol-slide-bundling">
+      <button id="bundlingKiri" type="button" aria-label="Geser kiri">‹</button>
+      <button id="bundlingKanan" type="button" aria-label="Geser kanan">›</button>
+    </div>`);
+  const geser = (arah) => {
+    const track = document.getElementById("bundle-track");
+    const kartu = track.querySelector(":scope > *");
+    const jarak = kartu ? kartu.getBoundingClientRect().width + 18 : 320;
+    track.scrollBy({ left: arah * jarak, behavior: "smooth" });
+  };
+  document.getElementById("bundlingKiri").onclick = () => geser(-1);
+  document.getElementById("bundlingKanan").onclick = () => geser(1);
+}
+</script>
+<style>
+.transisi-member{
+  position:fixed; inset:0; z-index:10005; display:none;
+  background:#1226b8; overflow:hidden;
+  font-family:"Baloo 2", sans-serif;
+}
+.transisi-member.tampil{ display:block; }
+.transisi-member .lingkaran-biru{
+  position:absolute; left:50%; top:50%;
+  width:20px; height:20px; border-radius:50%;
+  background:#0a1f8f; transform:translate(-50%, -50%) scale(0);
+}
+.transisi-member.tampil .lingkaran-biru{
+  animation:lingkaranMembesar 1s ease forwards;
+}
+@keyframes lingkaranMembesar{
+  to{ transform:translate(-50%, -50%) scale(160); }
+}
+.transisi-member .perahu-berlayar{
+  position:absolute; top:42%; left:-180px; width:150px;
+}
+.transisi-member.tampil .perahu-berlayar{
+  animation:perahuNyebrang 2.2s ease-in-out forwards;
+}
+@keyframes perahuNyebrang{
+  0%{ left:-180px; transform:translateY(0) rotate(-3deg); }
+  25%{ transform:translateY(-12px) rotate(3deg); }
+  50%{ transform:translateY(0) rotate(-3deg); }
+  75%{ transform:translateY(-12px) rotate(3deg); }
+  100%{ left:calc(100vw + 40px); transform:translateY(0) rotate(-2deg); }
+}
+.transisi-member .ombak-transisi{
+  position:absolute; top:calc(42% + 118px); left:0; width:200%;
+}
+.transisi-member.tampil .ombak-transisi{
+  animation:ombakJalan 1.6s linear infinite;
+}
+.transisi-member .teks-selamat{
+  position:absolute; left:0; right:0; top:64%;
+  text-align:center; color:#fff; padding:0 24px;
+  opacity:0;
+}
+.transisi-member.tampil .teks-selamat{
+  animation:teksMuncul .6s ease .7s forwards;
+}
+@keyframes teksMuncul{
+  from{ opacity:0; transform:translateY(16px); }
+  to{ opacity:1; transform:none; }
+}
+.transisi-member .teks-selamat h2{ margin:0 0 6px; font-size:27px; }
+.transisi-member .teks-selamat p{ margin:0; color:#c9d2ff; }
+.halaman-loyalty.masuk-unik{
+  animation:loyaltyNaik .55s ease;
+}
+@keyframes loyaltyNaik{
+  from{ opacity:0; transform:translateY(46px) scale(.985); }
+  to{ opacity:1; transform:none; }
+}
+</style>
+
+<div class="transisi-member" id="transisiMember">
+  <div class="lingkaran-biru"></div>
+  <svg class="perahu-berlayar" viewBox="0 0 120 90" fill="none">
+    <path d="M6 48 L58 12 L112 48 L92 82 L24 82 Z" fill="#fff"/>
+    <path d="M6 48 L60 60 L112 48 M58 12 L60 60 L58 82 M24 82 L60 60 L92 82"
+      stroke="#1226b8" stroke-width="4" stroke-linejoin="round"/>
+  </svg>
+  <svg class="ombak-transisi" viewBox="0 0 960 24" preserveAspectRatio="none">
+    <path d="M0 12 Q30 2 60 12 T120 12 T180 12 T240 12 T300 12 T360 12 T420 12 T480 12 T540 12 T600 12 T660 12 T720 12 T780 12 T840 12 T900 12 T960 12"
+      fill="none" stroke="#38b6e8" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <div class="teks-selamat">
+    <h2 id="teksSelamatJudul">Selamat berlayar</h2>
+    <p>Lo resmi jadi Member Latin Coffee. Energi lo mulai dari 0.</p>
+  </div>
+</div>
+
+<script>
+function nolkanLoyalty(){
+  localStorage.setItem("energiLatin", "0");
+  document.getElementById("poinEnergi").textContent = "0";
+  document.getElementById("persenEnergi").textContent = "0%";
+  document.getElementById("tinggiIsi").setAttribute("y", 90);
+  document.getElementById("butuhEnergi").innerHTML =
+    "Butuh <b>150 Energi</b> menuju <b>Berlayar</b>";
+  document.getElementById("judulBenefit").textContent = "Benefit Dermaga";
+  document.getElementById("garisLevel").style.width = "0%";
+  document.querySelectorAll(".level-satu").forEach((el, i) => {
+    el.classList.remove("selesai", "sekarang", "belum");
+    el.classList.add(i === 0 ? "sekarang" : "belum");
+  });
+}
+
+const submitFormAsli = window.submitForm;
+window.submitForm = function(){
+  const judulModal = document.getElementById("modal-title").textContent.trim();
+  if (!/daftar member/i.test(judulModal)) {
+    if (submitFormAsli) submitFormAsli();
+    return;
   }
+
+  const nama = document.getElementById("nama").value.trim();
+  if (!nama) {
+    tampilNotif("Nama lo isi dulu ya");
+    document.getElementById("nama").focus();
+    return;
+  }
+
+  // Tutup modal, jalanin transisi perahu
+  if (window.closeModal) closeModal();
+  document.getElementById("teksSelamatJudul").textContent =
+    "Selamat berlayar, " + nama.split(" ")[0];
+  const transisi = document.getElementById("transisiMember");
+  transisi.classList.remove("tampil");
+  void transisi.offsetWidth;
+  transisi.classList.add("tampil");
+
+  setTimeout(() => {
+    nolkanLoyalty();
+    const halaman = document.getElementById("halamanLoyalty");
+    halaman.classList.add("tampil", "masuk-unik");
+    window.scrollTo(0, 0);
+    transisi.classList.remove("tampil");
+    setTimeout(() => halaman.classList.remove("masuk-unik"), 600);
+  }, 2300);
+};
+</script>
+<style>
+/* Frame tombol Loyalty */
+.icon-btn{
+  position:relative !important;
+  overflow:visible !important;
+  border:2px solid #1226b8 !important;
+  border-radius:999px !important;
+  background:#fff !important;
+  color:#1226b8 !important;
+  padding:9px 18px !important;
+  box-shadow:0 0 0 3px #fff, 0 0 0 5px #dbe1f5, 0 8px 18px rgba(18,38,184,.16) !important;
+}
+.icon-btn:active{
+  background:#1226b8 !important;
+  color:#fff !important;
+}
+/* Badge Energi di pojok tombol */
+.badge-loyalty{
+  position:absolute; top:-9px; right:-7px;
+  min-width:24px; height:24px; padding:0 6px;
+  border-radius:999px; background:#c99a2e; color:#fff;
+  border:2px solid #fff;
+  font-size:12px; font-weight:800; line-height:20px;
+  text-align:center; box-sizing:border-box;
+  box-shadow:0 5px 12px rgba(0,0,0,.18);
+  pointer-events:none;
+}
+header, .top{ overflow:visible !important; }
+</style>
+
+<script>
+function pasangBadgeLoyalty(){
+  const tombol = document.querySelector(".icon-btn");
+  if (!tombol) return;
+  let badge = tombol.querySelector(".badge-loyalty");
+  if (!badge) {
+    badge = document.createElement("span");
+    badge.className = "badge-loyalty";
+    tombol.appendChild(badge);
+  }
+  badge.textContent = localStorage.getItem("energiLatin") || POIN_SAYA;
+  badge.title = "Energi lo";
+}
+pasangBadgeLoyalty();
+
+// Badge ikut berubah kalo Energi berubah, misalnya habis daftar member
+setInterval(pasangBadgeLoyalty, 1000);
+</script>
+<style>
+.loyalty-kembali, .sheet-tutup, .bayar-tutup{
+  width:44px !important; height:44px !important;
+  border-radius:50% !important;
+  border:1.5px solid #e3e7f2 !important;
+  background:#fff !important; color:#17204a !important;
+  display:flex !important; align-items:center; justify-content:center;
+  cursor:pointer; padding:0 !important;
+  box-shadow:0 6px 16px rgba(18,38,184,.14) !important;
+  transition:transform .15s ease, background .15s ease, color .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.loyalty-kembali:active, .sheet-tutup:active, .bayar-tutup:active{
+  transform:scale(.92);
+  background:#1226b8 !important;
+  color:#fff !important;
+}
+.loyalty-kembali svg, .sheet-tutup svg, .bayar-tutup svg{
+  display:block; pointer-events:none;
+}
+</style>
+
+<script>
+const ikonBack = `
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+    <path d="M14.5 5.5 L8 12 L14.5 18.5"
+      stroke="currentColor" stroke-width="2.6"
+      stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+const ikonTutup = `
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+    <path d="M6 6 L18 18 M18 6 L6 18"
+      stroke="currentColor" stroke-width="2.6"
+      stroke-linecap="round"/>
+  </svg>`;
+
+document.querySelectorAll(".loyalty-kembali, .sheet-tutup").forEach((tombol) => {
+  tombol.innerHTML = ikonBack;
+  tombol.setAttribute("aria-label", "Kembali");
+});
+document.querySelectorAll(".bayar-tutup").forEach((tombol) => {
+  tombol.innerHTML = ikonTutup;
+  tombol.setAttribute("aria-label", "Tutup");
 });
 </script>
-<script>
-function hilangBestSeller(){
-  document.querySelectorAll("*").forEach((el) => {
-    if (el.children.length > 2) return;
-    const teks = el.textContent
-      .replace(/\s+/g, " ")
-      .replace(/[★⭐]/g, "")
-      .trim()
-      .toUpperCase();
-    if (teks === "BEST SELLER") {
-      el.style.setProperty("display", "none", "important");
-    }
-  });
-}
-hilangBestSeller();
-setTimeout(hilangBestSeller, 500);
-setTimeout(hilangBestSeller, 1500);
-
-new MutationObserver(hilangBestSeller).observe(document.body, {
-  childList: true,
-  subtree: true
-});
-</script>
 <style>
-[class*="best" i],
-[class*="seller" i],
-[class*="badge-best" i]{
-  display:none !important;
+.cap-promo{
+  position:absolute; z-index:5; pointer-events:none;
+  left:50%; top:44%;
+  transform:translate(-50%, -50%) rotate(-12deg) scale(2.6);
+  opacity:0;
+  border:4px solid #c99a2e; border-radius:12px;
+  color:#c99a2e; background:rgba(255,255,255,.88);
+  font-family:"Baloo 2", sans-serif;
+  font-size:21px; font-weight:800; letter-spacing:2px;
+  padding:8px 18px; white-space:nowrap;
+  box-shadow:0 10px 24px rgba(0,0,0,.18);
+}
+@keyframes capMenghantam{
+  0%{ opacity:0; transform:translate(-50%, -50%) rotate(-12deg) scale(2.6); }
+  55%{ opacity:1; transform:translate(-50%, -50%) rotate(-12deg) scale(.92); }
+  75%{ transform:translate(-50%, -50%) rotate(-12deg) scale(1.06); }
+  100%{ opacity:1; transform:translate(-50%, -50%) rotate(-12deg) scale(1); }
+}
+.cap-promo.menghantam{ animation:capMenghantam .42s ease forwards; }
+@keyframes kartuKenaCap{
+  0%, 100%{ transform:translateY(0) rotate(0deg); }
+  30%{ transform:translateY(3px) rotate(-.6deg); }
+  60%{ transform:translateY(-2px) rotate(.6deg); }
+}
+.kartu-kena-cap{ animation:kartuKenaCap .38s ease .18s; }
+.tombol-promo-terambil{
+  background:#c99a2e !important; color:#fff !important;
+  border-color:#c99a2e !important;
 }
 </style>
 
 <script>
-function hilangBestSeller(){
-  document.querySelectorAll("*").forEach((el) => {
-    const teks = el.textContent.replace(/\s+/g, " ").toUpperCase();
-    const kotak = el.getBoundingClientRect();
+document.addEventListener("click", (e) => {
+  const tombol = e.target.closest("button, a");
+  if (!tombol || !/ambil promo/i.test(tombol.textContent)) return;
 
-    if (
-      teks.includes("BEST") &&
-      teks.includes("SELLER") &&
-      kotak.width > 0 && kotak.width < 140 &&
-      kotak.height > 0 && kotak.height < 90
-    ) {
-      el.style.setProperty("display", "none", "important");
-      if (el.parentElement) {
-        const induk = el.parentElement.getBoundingClientRect();
-        if (induk.width < 140 && induk.height < 90) {
-          el.parentElement.style.setProperty("display", "none", "important");
-        }
-      }
-    }
-  });
-}
-hilangBestSeller();
-setInterval(hilangBestSeller, 800);
-</script>
-<style>
-.kill-pseudo::before,
-.kill-pseudo::after{
-  content:none !important;
-  display:none !important;
-}
-</style>
-
-<script>
-function buruBestSeller(){
-  document.querySelectorAll("*").forEach((el) => {
-    // 1. Cek teks di CSS ::before / ::after
-    ["::before", "::after"].forEach((pseudo) => {
-      const isi = getComputedStyle(el, pseudo).content || "";
-      if (isi.toUpperCase().includes("BEST")) {
-        el.classList.add("kill-pseudo");
-      }
-    });
-
-    // 2. Cek kotak merah kecil yang nempel di pojok foto
-    const gaya = getComputedStyle(el);
-    const kotak = el.getBoundingClientRect();
-    const warna = gaya.backgroundColor.match(/\d+/g);
-
-    if (!warna) return;
-    const [r, g, b] = warna.map(Number);
-    const merah = r > 170 && g < 90 && b < 90;
-    const kecil = kotak.width > 20 && kotak.width < 150 &&
-                  kotak.height > 10 && kotak.height < 100;
-    const nempel = gaya.position === "absolute" || gaya.position === "fixed";
-
-    if (merah && kecil && nempel) {
-      el.style.setProperty("display", "none", "important");
-    }
-  });
-}
-buruBestSeller();
-setInterval(buruBestSeller, 800);
-</script>
-<script>
-const kategori = ["Semua","Latin Energy Series","Black Series","Non Coffee","Mocktail","Brunch"];
-
-document.querySelectorAll("a, button").forEach((el) => {
-  if (kategori.includes(el.textContent.trim())) {
-    el.querySelectorAll("svg, img, i, span").forEach((icon) => {
-      if (!kategori.includes(icon.textContent.trim())) {
-        icon.style.setProperty("display", "none", "important");
-      }
-    });
-    el.style.display = "flex";
-    el.style.alignItems = "center";
-    el.style.justifyContent = "center";
+  let kartu = tombol;
+  for (let i = 0; i < 6 && kartu.parentElement; i++) {
+    kartu = kartu.parentElement;
+    if (kartu.parentElement?.id === "bundle-track") break;
   }
-});
-</script>
-<script>
-function hilangKategori(){
-  const tombolSemua = [...document.querySelectorAll("a, button")]
-    .find((el) => el.textContent.trim() === "Semua");
-  if (tombolSemua) {
-    tombolSemua.parentElement.style.setProperty("display", "none", "important");
-  }
-}
-hilangKategori();
-setInterval(hilangKategori, 800);
-</script>
-<script>
-function hilangKategori(){
-  const kategori = [
-    "Semua",
-    "Latin Energy Series",
-    "Black Series",
-    "Non Coffee",
-    "Mocktail",
-    "Brunch"
-  ];
-
-  document.querySelectorAll("a, button, div, span, li").forEach((el) => {
-    const teks = el.textContent.replace(/\s+/g, " ").trim();
-    const kotak = el.getBoundingClientRect();
-
-    if (
-      kategori.includes(teks) &&
-      kotak.width > 0 && kotak.width < 260 &&
-      kotak.height > 0 && kotak.height < 120
-    ) {
-      el.style.setProperty("display", "none", "important");
-
-      const induk = el.parentElement;
-      if (induk) {
-        const kotakInduk = induk.getBoundingClientRect();
-        if (kotakInduk.width < 280 && kotakInduk.height < 140) {
-          induk.style.setProperty("display", "none", "important");
-        }
-      }
-    }
-  });
-}
-hilangKategori();
-setInterval(hilangKategori, 800);
-</script>
-<script>
-function hilanginEmotKategori(){
-  const kategori = [
-    "Latin Energy Series",
-    "Black Series",
-    "Non Coffee",
-    "Mocktail",
-    "Brunch"
-  ];
-
-  document.querySelectorAll("h1, h2, h3, h4, a, button, span, div").forEach((el) => {
-    const teks = el.textContent.trim();
-    const cocok = kategori.some((nama) => teks.includes(nama));
-    if (!cocok) return;
-
-    el.childNodes.forEach((node) => {
-      if (node.nodeType === 3) {
-        node.textContent = node.textContent
-          .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "")
-          .trimStart();
-      }
-    });
-
-    // Kalo emotnya berupa elemen ikon/svg terpisah di depan teks
-    el.querySelectorAll("svg, i, img").forEach((ikon) => {
-      const sebelumTeks = ikon.compareDocumentPosition(el) ;
-      if (ikon.parentElement === el) ikon.remove();
-    });
-  });
-}
-hilanginEmotKategori();
-setInterval(hilanginEmotKategori, 700);
-</script>
-<style>
-.judul-tanpa-emot::before,
-.judul-tanpa-emot::after{
-  content:none !important;
-  display:none !important;
-}
-</style>
-
-<script>
-function paksaHilanginEmot(){
-  const kategori = [
-    "Latin Energy Series",
-    "Black Series",
-    "Non Coffee",
-    "Mocktail",
-    "Brunch"
-  ];
-
-  document.querySelectorAll("h1, h2, h3, h4, a, button, span, div, p").forEach((el) => {
-    const teks = el.textContent.trim().replace(/\s+/g, " ");
-    const nama = kategori.find((k) => teks.includes(k));
-
-    // Cuma sasar elemen judulnya, bukan wadah gede yang isinya banyak
-    if (!nama || teks.length > nama.length + 6) return;
-
-    el.classList.add("judul-tanpa-emot");
-    if (el.textContent.trim() !== nama) {
-      el.textContent = nama;
-    }
-
-    // Emotnya mungkin saudara persis di sebelah kiri judul
-    const kiri = el.previousElementSibling;
-    if (kiri && kiri.textContent.trim().length <= 3 &&
-        !/[A-Za-z0-9]/.test(kiri.textContent)) {
-      kiri.style.setProperty("display", "none", "important");
-    }
-  });
-}
-paksaHilanginEmot();
-setInterval(paksaHilanginEmot, 600);
-</script>
-<style>
-/* FOTO: satu gaya warna, satu sudut, satu rasio */
-img{
-  object-fit:cover !important;
-  aspect-ratio:4/3;
-  filter:saturate(.92) contrast(1.05) brightness(.98);
-}
-</style>
-
-<script>
-function benahinLatin(){
-  // 1. BAHASA: pilih "lo" semua, plus benerin typo
-  const gantiTeks = [
-    ["Tempatmu", "Tempat Lo"],
-    ["tempatmu", "tempat lo"],
-    ["Keranjang Kamu", "Keranjang Lo"],
-    ["keranjang kamu", "keranjang lo"],
-    ["tarik nafas", "tarik napas"],
-    ["Tarik nafas", "Tarik napas"],
-    ["nafas", "napas"],
-    // 2. DAFTAR MEMBER vs DAFTAR AKUN: jelasin bedanya
-    ["Daftar Member", "Daftar Member Mahasiswa (diskon 10%)"],
-    ["Daftar Akun", "Daftar Akun (buat pesan online)"]
-  ];
-
-  const jalan = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  let node;
-  while ((node = jalan.nextNode())) {
-    let teks = node.textContent;
-    gantiTeks.forEach(([dari, jadi]) => {
-      if (teks.includes(dari) && !teks.includes(jadi)) {
-        teks = teks.split(dari).join(jadi);
-      }
-    });
-    if (teks !== node.textContent) node.textContent = teks;
+  if (getComputedStyle(kartu).position === "static") {
+    kartu.style.position = "relative";
   }
 
-  // 3. "Menu gak ketemu" cuma boleh muncul kalo lagi nyari beneran
-  const kolomCari = document.querySelector("input[type='search'], input[placeholder*='Cari'], input[placeholder*='cari']");
-  const lagiNyari = kolomCari && kolomCari.value.trim() !== "";
-  document.querySelectorAll("div, p, span, h3, h4").forEach((el) => {
-    if (el.children.length === 0 &&
-        el.textContent.trim().includes("Menu gak ketemu")) {
-      el.style.setProperty("display", lagiNyari ? "" : "none", "important");
-    }
-  });
+  // Capnya jatuh menghantam kartu
+  kartu.querySelector(".cap-promo")?.remove();
+  const cap = document.createElement("div");
+  cap.className = "cap-promo";
+  cap.textContent = "PROMO DIAMBIL";
+  kartu.appendChild(cap);
+  requestAnimationFrame(() => cap.classList.add("menghantam"));
 
-  // 4. PROMO BUNDLING: kalo kosong, isi paket bundling
-  const judulBundling = [...document.querySelectorAll("h1, h2, h3, div")].find((el) =>
-    el.children.length === 0 &&
-    el.textContent.trim().toLowerCase().includes("promo bundling")
-  );
-  if (judulBundling && !document.querySelector(".isi-bundling")) {
-    const isi = document.createElement("div");
-    isi.className = "isi-bundling";
-    isi.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0;";
-    isi.innerHTML = `
-      <div style="border:1px solid #e5ddd5;border-radius:16px;padding:20px;background:#fff">
-        <h4 style="margin:0 0 8px">Paket Nugas Berdua</h4>
-        <p style="margin:0 0 12px;color:#666">2 kopi susu + 1 brunch, buat nemenin deadline.</p>
-        <b>Rp49.000</b> <s style="color:#999">Rp68.000</s>
-      </div>
-      <div style="border:1px solid #e5ddd5;border-radius:16px;padding:20px;background:#fff">
-        <h4 style="margin:0 0 8px">Paket Mahasiswa</h4>
-        <p style="margin:0 0 12px;color:#666">1 Black Series + 1 pastry, tunjukin KTM.</p>
-        <b>Rp29.000</b> <s style="color:#999">Rp42.000</s>
-      </div>
-      <div style="border:1px solid #e5ddd5;border-radius:16px;padding:20px;background:#fff">
-        <h4 style="margin:0 0 8px">Paket Mocktail Sore</h4>
-        <p style="margin:0 0 12px;color:#666">2 mocktail + 1 snack, jam 15.00-18.00.</p>
-        <b>Rp45.000</b> <s style="color:#999">Rp64.000</s>
-      </div>
-    `;
-    judulBundling.after(isi);
-  }
-}
-benahinLatin();
-setInterval(benahinLatin, 800);
-document.addEventListener("input", benahinLatin);
-</script>
-<style>
-.slide-bundling{
-  display:flex !important;
-  gap:18px !important;
-  overflow-x:auto !important;
-  scroll-snap-type:x mandatory;
-  padding:6px 4px 18px !important;
-  scrollbar-width:thin;
-}
-.slide-bundling > *{
-  flex:0 0 min(340px, 85vw) !important;
-  scroll-snap-align:start;
-}
-</style>
+  kartu.classList.remove("kartu-kena-cap");
+  void kartu.offsetWidth;
+  kartu.classList.add("kartu-kena-cap");
 
-<script>
-function rapihinBundling(){
-  // 1. Buang paket tambahan kemarin yang berantakan
-  document.querySelectorAll(".isi-bundling").forEach((el) => el.remove());
-
-  // 2. Cari kartu paket asli (yang biru, ada tulisan Paket + harga)
-  const judulPaket = [...document.querySelectorAll("h3, h4, div, p")].filter((el) =>
-    el.children.length === 0 &&
-    /^Paket\s/.test(el.textContent.trim()) &&
-    !["Paket Nugas Berdua", "Paket Mahasiswa", "Paket Mocktail Sore"]
-      .includes(el.textContent.trim())
-  );
-  if (!judulPaket.length) return;
-
-  const kartu = judulPaket.map((judul) => {
-    let el = judul;
-    for (let i = 0; i < 5 && el.parentElement; i++) {
-      el = el.parentElement;
-      if (el.querySelector("img") || el.textContent.includes("Rp")) {
-        if (el.getBoundingClientRect().width > 180) break;
-      }
-    }
-    return el;
-  }).filter((el, i, arr) => arr.indexOf(el) === i);
-
-  if (!kartu.length) return;
-
-  // 3. Sisain 3 paket, sisanya sembunyiin
-  kartu.forEach((k, i) => {
-    k.style.setProperty("display", i < 3 ? "" : "none", "important");
-  });
-
-  // 4. Wadahnya jadi slide geser
-  const wadah = kartu[0].parentElement;
-  if (wadah) wadah.classList.add("slide-bundling");
-}
-rapihinBundling();
-setInterval(rapihinBundling, 800);
+  // Tombolnya berubah tanda sudah diambil, balik lagi setelah 2,4 detik
+  const teksAsli = tombol.textContent;
+  setTimeout(() => {
+    tombol.textContent = "Promo Terambil";
+    tombol.classList.add("tombol-promo-terambil");
+  }, 220);
+  setTimeout(() => {
+    tombol.textContent = teksAsli;
+    tombol.classList.remove("tombol-promo-terambil");
+    cap.remove();
+  }, 2600);
+}, true);
 </script>
 </body>
 </html>
