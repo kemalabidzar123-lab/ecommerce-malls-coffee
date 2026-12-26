@@ -474,5 +474,59 @@ benahinLatin();
 setInterval(benahinLatin, 800);
 document.addEventListener("input", benahinLatin);
 </script>
+<style>
+.slide-bundling{
+  display:flex !important;
+  gap:18px !important;
+  overflow-x:auto !important;
+  scroll-snap-type:x mandatory;
+  padding:6px 4px 18px !important;
+  scrollbar-width:thin;
+}
+.slide-bundling > *{
+  flex:0 0 min(340px, 85vw) !important;
+  scroll-snap-align:start;
+}
+</style>
+
+<script>
+function rapihinBundling(){
+  // 1. Buang paket tambahan kemarin yang berantakan
+  document.querySelectorAll(".isi-bundling").forEach((el) => el.remove());
+
+  // 2. Cari kartu paket asli (yang biru, ada tulisan Paket + harga)
+  const judulPaket = [...document.querySelectorAll("h3, h4, div, p")].filter((el) =>
+    el.children.length === 0 &&
+    /^Paket\s/.test(el.textContent.trim()) &&
+    !["Paket Nugas Berdua", "Paket Mahasiswa", "Paket Mocktail Sore"]
+      .includes(el.textContent.trim())
+  );
+  if (!judulPaket.length) return;
+
+  const kartu = judulPaket.map((judul) => {
+    let el = judul;
+    for (let i = 0; i < 5 && el.parentElement; i++) {
+      el = el.parentElement;
+      if (el.querySelector("img") || el.textContent.includes("Rp")) {
+        if (el.getBoundingClientRect().width > 180) break;
+      }
+    }
+    return el;
+  }).filter((el, i, arr) => arr.indexOf(el) === i);
+
+  if (!kartu.length) return;
+
+  // 3. Sisain 3 paket, sisanya sembunyiin
+  kartu.forEach((k, i) => {
+    k.style.setProperty("display", i < 3 ? "" : "none", "important");
+  });
+
+  // 4. Wadahnya jadi slide geser
+  const wadah = kartu[0].parentElement;
+  if (wadah) wadah.classList.add("slide-bundling");
+}
+rapihinBundling();
+setInterval(rapihinBundling, 800);
+</script>
 </body>
 </html>
