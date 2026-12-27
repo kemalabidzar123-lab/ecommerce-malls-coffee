@@ -123,6 +123,7 @@ async function checkout(){
   if(!cartItems.length) return;
   const nama = prompt("Nama kamu buat pesanan ini?");
   if(nama === null) return;
+  const waTab = window.open("", "_blank");
   localStorage.setItem("pesananTerakhir", JSON.stringify(cartItems));
   const { diskon, total } = hitungTotal();
 
@@ -143,9 +144,10 @@ async function checkout(){
   });
   if(diskon) text += `Diskon ${window.kodePromoAktif}: -${rupiah(diskon)}\n`;
   text += `\nTotal: ${rupiah(total)}`;
-  window.open(`https://wa.me/${NOMOR_WA}?text=` + encodeURIComponent(text));
+  const urlWA = `https://wa.me/${NOMOR_WA}?text=` + encodeURIComponent(text);
+  if(waTab) waTab.location.href = urlWA;
+  else window.open(urlWA);
 }
-
 let modeForm = "login";
 function openModal(mode){
   modeForm = mode;
