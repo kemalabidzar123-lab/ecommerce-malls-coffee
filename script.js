@@ -119,17 +119,29 @@ function toggleCart(){
   const b = document.getElementById("cart-box");
   b.style.display = b.style.display === "block" ? "none" : "block";
 }
-function checkout(){
+async function checkout(){
   if(!cartItems.length) return;
+  const nama = prompt("Nama kamu buat pesanan ini?");
+  if(nama === null) return;
   localStorage.setItem("pesananTerakhir", JSON.stringify(cartItems));
   const { diskon, total } = hitungTotal();
+
+  const { error } = await supabaseClient
+    .from("orders")
+    .insert({
+      customer_name: nama || "Tanpa nama",
+      items: cartItems,
+      total: total
+    });
+  if(error) console.error("Gagal simpan order:", error);
+
   let text = "Halo Latin Coffee and Brunch, saya mau pesan:\n";
   cartItems.forEach(item => {
     text += `- ${item.jumlah}x ${item.name}` +
       (item.rincian ? ` (${item.rincian})` : "") +
       ` : ${rupiah(item.price * item.jumlah)}\n`;
   });
-  if (diskon) text += `Diskon ${window.kodePromoAktif}: -${rupiah(diskon)}\n`;
+  if(diskon) text += `Diskon ${window.kodePromoAktif}: -${rupiah(diskon)}\n`;
   text += `\nTotal: ${rupiah(total)}`;
   window.open(`https://wa.me/${NOMOR_WA}?text=` + encodeURIComponent(text));
 }
