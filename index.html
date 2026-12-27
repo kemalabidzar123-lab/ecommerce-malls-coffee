@@ -1821,14 +1821,35 @@ document.addEventListener("click", (e) => {
 }, true);
 </script>
 <script>
-// Jembatan: item dari sheet masuk ke cartItems beneran
-document.getElementById("masukKeranjang").addEventListener("click", () => {
-  cartItems.push({
-    name: menuDipilih.nama,
-    price: totalSheet() / menuDipilih.jumlah,
-    jumlah: menuDipilih.jumlah,
-    rincian: ""
-  });
+document.addEventListener("pointerdown", () => {
+  window.tipeMenu = tipeMenu;
+}, true);
+
+document.getElementById("sudahBayar").addEventListener("click", () => {
+  const panelEwallet = document.getElementById("detailEwallet");
+  if (panelEwallet && panelEwallet.classList.contains("tampil")) {
+    const nomor = document.getElementById("nomorEwallet").value.replace(/[\s-]/g, "");
+    if (!/^08\d{8,12}$/.test(nomor)) return;
+  }
+  if (!cartItems.length) return;
+  checkout();
+});
+
+const updateCartAsli = updateCart;
+updateCart = function(){
+  updateCartAsli();
+  document.getElementById("cart-bar").style
+    .setProperty("display", cartItems.length ? "flex" : "none", "important");
+};
+updateCart();
+</script>
+<script>
+document.getElementById("sudahBayar").addEventListener("click", () => {
+  alert(
+    "isi keranjang: " + cartItems.length + "\n" +
+    "tipe menu: " + window.tipeMenu + "\n" +
+    "checkout ada: " + typeof checkout
+  );
 });
 </script>
 </body>
