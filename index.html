@@ -1820,5 +1820,16 @@ document.addEventListener("click", (e) => {
   }, 2600);
 }, true);
 </script>
+<script>
+// Jembatan: item dari sheet masuk ke cartItems beneran
+document.getElementById("masukKeranjang").addEventListener("click", () => {
+  cartItems.push({
+    name: menuDipilih.nama,
+    price: totalSheet() / menuDipilih.jumlah,
+    jumlah: menuDipilih.jumlah,
+    rincian: ""
+  });
+});
+</script>
 </body>
 </html>
