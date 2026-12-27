@@ -128,7 +128,7 @@ async function checkout(){
   const { diskon, total } = hitungTotal();
 
   const { data: { user } } = await supabaseClient.auth.getUser();
-  if(!user){ alert("Login dulu ya buat checkout"); waTab.close(); return; }
+  if(!user){ alert("Login dulu ya buat checkout"); if(waTab) waTab.close(); return; }
 
   const { error } = await supabaseClient
     .from("orders")
