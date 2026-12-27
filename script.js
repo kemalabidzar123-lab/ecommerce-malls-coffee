@@ -327,7 +327,7 @@ window.kodePromoAktif = "";
   const el = document.createElement("p");
   el.className = "status-buka " + (buka ? "buka" : "tutup");
   el.textContent = buka
-    ? `We Are Open`
+    ? `We Are Ope``
     : `We Are Closed`;
   document.querySelector(".resto-info").appendChild(el);
 })();
