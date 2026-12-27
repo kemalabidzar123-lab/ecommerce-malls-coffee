@@ -94,7 +94,7 @@ img{
 </div>
 
 <div id="cart-box" class="cart-box">
-  <h3>Keranjang Lo <span onclick="toggleCart()">✕</span></h3>
+  <h3>keranjang kamu <span onclick="toggleCart()">✕</span></h3>
   <div id="cart-items">Masih kosong</div>
   <h4>Total: Rp <span id="cart-total">0</span></h4>
   <button class="btn-wa" onclick="checkout()">Pesan Sekarang</button>
@@ -1286,7 +1286,7 @@ document.querySelector(".btn-wa").onclick = (e) => {
   totalBayar = Number(
     document.getElementById("cart-total").textContent.replace(/\./g, "") || 0);
   if (!totalBayar) {
-    tampilNotif("Keranjang lo masih kosong");
+    tampilNotif("keranjang kamu masih kosong");
     return;
   }
   document.getElementById("bayarTotal").textContent = formatRupiah(totalBayar);
