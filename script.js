@@ -127,9 +127,13 @@ async function checkout(){
   localStorage.setItem("pesananTerakhir", JSON.stringify(cartItems));
   const { diskon, total } = hitungTotal();
 
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if(!user){ alert("Login dulu ya buat checkout"); waTab.close(); return; }
+
   const { error } = await supabaseClient
     .from("orders")
     .insert({
+      user_id: user.id,
       customer_name: nama || "Tanpa nama",
       items: cartItems,
       total: total
