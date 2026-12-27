@@ -1,7 +1,7 @@
 // === SUPABASE ===
 const supabaseClient = supabase.createClient(
   "https://yjafbxdynxcqsjhfsfpj.supabase.co",
-  "PASTE_PUBLISHABLE_KEY_LO"
+  "sb_publishable_9L-JTH--4Na_2bwwNbtLuw_o3fuQ30W"
 );
 
 const categories = [
