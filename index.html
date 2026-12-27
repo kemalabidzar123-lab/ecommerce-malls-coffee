@@ -452,6 +452,7 @@ document.addEventListener("click", (e) => {
   if (!tombol || tombol.closest(".sheet-menu")) return;
   const teks = tombol.textContent.trim();
   if (!(teks === "+" || /tambah/i.test(teks))) return;
+    e.stopPropagation();
 
   let kartu = tombol;
   for (let i = 0; i < 6 && kartu.parentElement; i++) {
@@ -489,22 +490,13 @@ document.getElementById("masukKeranjang").onclick = () => {
     document.getElementById("sheetNote").value.trim() || null
   ].filter(Boolean).join(", ");
 
-  const isiKeranjang = document.getElementById("cart-items");
-  if (isiKeranjang.textContent.trim() === "Masih kosong") isiKeranjang.innerHTML = "";
-  const baris = document.createElement("div");
-  baris.innerHTML =
-    `<b>${menuDipilih.jumlah}x ${menuDipilih.nama}</b><br>` +
-    `<small>${rincian}</small><br>${formatRupiah(totalSheet())}`;
-  baris.style.cssText = "padding:10px 0;border-bottom:1px solid #eef0f7";
-  isiKeranjang.appendChild(baris);
-
-  const jumlahBar = document.getElementById("cart-count");
-  jumlahBar.textContent = Number(jumlahBar.textContent || 0) + menuDipilih.jumlah;
-  const totalBar = document.getElementById("cart-total-bar");
-  totalBar.textContent =
-    (Number(totalBar.textContent.replace(/\./g, "") || 0) + totalSheet())
-      .toLocaleString("id-ID");
-  document.getElementById("cart-total").textContent = totalBar.textContent;
+   cartItems.push({
+    name: menuDipilih.nama,
+    price: totalSheet() / menuDipilih.jumlah,
+    jumlah: menuDipilih.jumlah,
+    rincian: rincian
+  });
+  renderCart();
 
   tutupSheet();
   tampilNotif(menuDipilih.nama + " masuk keranjang");
