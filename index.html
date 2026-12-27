@@ -1307,7 +1307,7 @@ document.querySelectorAll(".metode-bayar").forEach((tombol) => {
 
     if (metode === "qris") {
       const isiQr = "LATIN COFFEE|TOTAL|" + totalBayar + "|" + Date.now();
-      document.getElementById("gambarQris").src =
+      document.getElementById("gambarQris").src = "qr.jpeg";
         "https://api.qrserver.com/v1/create-qr-code/?size=440x440&data=" +
         encodeURIComponent(isiQr);
       mulaiMundur(document.getElementById("mundurQris"));
