@@ -164,6 +164,7 @@ function openModal(mode){
   if(mode==="member"){ document.getElementById("modal-title").innerText="Daftar Member"; document.getElementById("modal-desc").innerText="Benefit: diskon 10% semua menu, promo ulang tahun, info menu baru duluan."; }
   document.getElementById("modal").style.display = "flex";
 }
+
 function closeModal(){ document.getElementById("modal").style.display = "none"; }
 async function submitForm(){
   const nama = document.getElementById("nama").value.trim();
