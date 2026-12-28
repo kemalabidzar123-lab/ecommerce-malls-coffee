@@ -157,18 +157,134 @@ function openModal(mode){
   modeForm = mode;
   document.getElementById("nama").style.display = mode === "login" ? "none" : "block";
   document.getElementById("wa").style.display = mode === "member" ? "block" : "none";
+  const errEl = document.getElementById("modal-error");
+  if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
   if(mode==="login"){ document.getElementById("modal-title").innerText="Masuk"; document.getElementById("modal-desc").innerText="Masuk ke akun Latin Coffee lo."; }
   if(mode==="register"){ document.getElementById("modal-title").innerText="Daftar Akun"; document.getElementById("modal-desc").innerText="Bikin akun biar pesan lebih cepet."; }
   if(mode==="member"){ document.getElementById("modal-title").innerText="Daftar Member"; document.getElementById("modal-desc").innerText="Benefit: diskon 10% semua menu, promo ulang tahun, info menu baru duluan."; }
   document.getElementById("modal").style.display = "flex";
 }
 function closeModal(){ document.getElementById("modal").style.display = "none"; }
-function submitForm(){
-  closeModal();
-  if (window.tampilNotif) tampilNotif(modeForm === "member"
-    ? "Selamat, lo resmi jadi Member Latin Coffee"
-    : "Berhasil, selamat datang di Latin Coffee");
+async function submitForm(){
+  const nama = document.getElementById("nama").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const wa = document.getElementById("wa").value.trim();
+  const errEl = document.getElementById("modal-error");
+  const btn = document.getElementById("btn-submit-modal");
+
+  const tampilError = (pesan) => {
+    if (errEl) { errEl.textContent = pesan; errEl.style.display = "block"; }
+    if (window.tampilNotif) tampilNotif(pesan);
+  };
+
+  if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
+
+  if (!email || !password) {
+    tampilError("Email dan password wajib diisi");
+    return false;
+  }
+  if (modeForm !== "login" && !nama) {
+    tampilError("Nama lo isi dulu ya");
+    document.getElementById("nama").focus();
+    return false;
+  }
+
+  const teksAsli = btn ? btn.textContent : "Lanjut";
+  if (btn) { btn.disabled = true; btn.textContent = "Memproses..."; }
+
+  try {
+    if (modeForm === "login") {
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) {
+        tampilError("Gagal masuk: " + error.message);
+        return false;
+      }
+      closeModal();
+      if (window.tampilNotif) tampilNotif("Berhasil masuk, selamat datang di Latin Coffee");
+      return true;
+    } else {
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: nama,
+            ...(modeForm === "member" && wa ? { wa } : {})
+          }
+        }
+      });
+      if (error) {
+        tampilError("Gagal daftar: " + error.message);
+        return false;
+      }
+      closeModal();
+      const butuhKonfirmasi = data?.user && !data?.session;
+      if (window.tampilNotif) {
+        if (butuhKonfirmasi) {
+          tampilNotif("Pendaftaran berhasil! Cek email lo buat konfirmasi akun");
+        } else {
+          tampilNotif(modeForm === "member"
+            ? "Selamat, lo resmi jadi Member Latin Coffee"
+            : "Akun berhasil dibuat, selamat datang di Latin Coffee");
+        }
+      }
+      return true;
+    }
+  } catch (err) {
+    tampilError("Terjadi kesalahan: " + (err.message || err));
+    return false;
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = teksAsli; }
+  }
 }
+
+function updateAuthUI(session) {
+  const adaSession = !!session;
+  const btnDaftar = document.getElementById("btn-daftar");
+  const btnMasuk = document.getElementById("btn-masuk");
+  const btnKeluar = document.getElementById("btn-keluar");
+  if (btnDaftar) btnDaftar.style.display = adaSession ? "none" : "";
+  if (btnMasuk) btnMasuk.style.display = adaSession ? "none" : "";
+  if (btnKeluar) btnKeluar.style.display = adaSession ? "" : "none";
+}
+
+async function logout() {
+  const btnKeluar = document.getElementById("btn-keluar");
+  if (btnKeluar) btnKeluar.disabled = true;
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) {
+      if (window.tampilNotif) tampilNotif("Gagal keluar: " + error.message);
+      return;
+    }
+    updateAuthUI(null);
+    if (window.tampilNotif) tampilNotif("Berhasil keluar");
+  } catch (err) {
+    if (window.tampilNotif) tampilNotif("Gagal keluar: " + (err.message || err));
+  } finally {
+    if (btnKeluar) btnKeluar.disabled = false;
+  }
+}
+
+async function cekSession() {
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error) {
+      console.log("ERROR SESSION SUPABASE:", error);
+      updateAuthUI(null);
+      return;
+    }
+    updateAuthUI(data?.session || null);
+  } catch (err) {
+    console.log("ERROR SESSION SUPABASE:", err);
+    updateAuthUI(null);
+  }
+}
+
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  updateAuthUI(session);
+});
 
 // Slider auto
 let slideKe = 0;
@@ -387,5 +503,6 @@ document.querySelectorAll("img").forEach((img) => {
   };
 })();
 
-// Terakhir: ambil menu dari server
+// Terakhir: cek session dan ambil menu dari server
+cekSession();
 loadMenu();

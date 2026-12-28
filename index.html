@@ -39,7 +39,16 @@ img{
     <div class="search-box">
       <input type="text" id="search" placeholder="Cari di Latin Coffee..." oninput="searchMenu()">
     </div>
-    <button class="icon-btn" onclick="openModal('login')">Masuk</button>
+    <div class="header-actions">
+      <button class="icon-btn" id="btn-daftar" type="button" onclick="openModal('register')">Daftar</button>
+      <button class="icon-btn" id="btn-masuk" type="button" onclick="openModal('login')">Masuk</button>
+      <button class="icon-btn" id="btn-keluar" type="button" onclick="logout()" style="display:none">Keluar</button>
+      <button class="loyalty-btn" id="btn-loyalty" type="button">
+        <svg width="20" height="16" viewBox="0 0 120 90" fill="none"
+          style="vertical-align:-3px;margin-right:6px">
+          <path d="M6 48 L58 12 L112 48 L92 82 L24 82 Z" fill="currentColor"/>
+        </svg>Loyalty</button>
+    </div>
   </div>
 </header>
 
@@ -106,10 +115,11 @@ img{
     <h2 id="modal-title">Masuk</h2>
     <p id="modal-desc"></p>
     <input type="text" id="nama" placeholder="Nama lengkap">
-    <input type="email" placeholder="Email">
-    <input type="password" placeholder="Password">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
     <input type="text" id="wa" placeholder="No WhatsApp" style="display:none">
-    <button class="btn-green full" onclick="submitForm()">Lanjut</button>
+    <p id="modal-error" style="display:none;color:#b00020;font-size:14px;font-weight:700;margin-top:10px"></p>
+    <button class="btn-green full" id="btn-submit-modal" onclick="submitForm()">Lanjut</button>
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -860,15 +870,10 @@ function gambarLoyalty(){
 }
 gambarLoyalty();
 
-// Tombol Masuk pojok kanan atas jadi tombol Loyalty ikon perahu
-const tombolMasuk = document.querySelector(".icon-btn");
-if (tombolMasuk) {
-  tombolMasuk.innerHTML = `
-    <svg width="20" height="16" viewBox="0 0 120 90" fill="none"
-      style="vertical-align:-3px;margin-right:6px">
-      <path d="M6 48 L58 12 L112 48 L92 82 L24 82 Z" fill="currentColor"/>
-    </svg>Loyalty`;
-  tombolMasuk.onclick = (e) => {
+// Handler tombol Loyalty di header
+const tombolLoyaltyHeader = document.getElementById("btn-loyalty");
+if (tombolLoyaltyHeader) {
+  tombolLoyaltyHeader.onclick = (e) => {
     e.preventDefault();
     e.stopPropagation();
     document.getElementById("halamanLoyalty").classList.add("tampil");
@@ -1049,7 +1054,7 @@ function animasiMasukLoyalty(){
 }
 
 // Jalan tiap halaman loyalty dibuka
-const tombolLoyalty = document.querySelector(".icon-btn");
+const tombolLoyalty = document.getElementById("btn-loyalty");
 if (tombolLoyalty) {
   tombolLoyalty.addEventListener("click", () => {
     setTimeout(animasiMasukLoyalty, 60);
@@ -1623,24 +1628,21 @@ function nolkanLoyalty(){
 }
 
 const submitFormAsli = window.submitForm;
-window.submitForm = function(){
+window.submitForm = async function(){
   const judulModal = document.getElementById("modal-title").textContent.trim();
   if (!/daftar member/i.test(judulModal)) {
-    if (submitFormAsli) submitFormAsli();
-    return;
+    if (submitFormAsli) return await submitFormAsli();
+    return false;
   }
+
+  const berhasil = submitFormAsli ? await submitFormAsli() : false;
+  if (!berhasil) return false;
 
   const nama = document.getElementById("nama").value.trim();
-  if (!nama) {
-    tampilNotif("Nama lo isi dulu ya");
-    document.getElementById("nama").focus();
-    return;
-  }
 
-  // Tutup modal, jalanin transisi perahu
-  if (window.closeModal) closeModal();
+  // Jalanin transisi perahu setelah daftar member berhasil
   document.getElementById("teksSelamatJudul").textContent =
-    "Selamat berlayar, " + nama.split(" ")[0];
+    "Selamat berlayar, " + (nama ? nama.split(" ")[0] : "Member");
   const transisi = document.getElementById("transisiMember");
   transisi.classList.remove("tampil");
   void transisi.offsetWidth;
@@ -1654,11 +1656,12 @@ window.submitForm = function(){
     transisi.classList.remove("tampil");
     setTimeout(() => halaman.classList.remove("masuk-unik"), 600);
   }, 2300);
+  return true;
 };
 </script>
 <style>
 /* Frame tombol Loyalty */
-.icon-btn{
+.loyalty-btn{
   position:relative !important;
   overflow:visible !important;
   border:2px solid #1226b8 !important;
@@ -1666,9 +1669,10 @@ window.submitForm = function(){
   background:#fff !important;
   color:#1226b8 !important;
   padding:9px 18px !important;
+  white-space:nowrap;
   box-shadow:0 0 0 3px #fff, 0 0 0 5px #dbe1f5, 0 8px 18px rgba(18,38,184,.16) !important;
 }
-.icon-btn:active{
+.loyalty-btn:active{
   background:#1226b8 !important;
   color:#fff !important;
 }
@@ -1688,7 +1692,7 @@ header, .top{ overflow:visible !important; }
 
 <script>
 function pasangBadgeLoyalty(){
-  const tombol = document.querySelector(".icon-btn");
+  const tombol = document.getElementById("btn-loyalty");
   if (!tombol) return;
   let badge = tombol.querySelector(".badge-loyalty");
   if (!badge) {

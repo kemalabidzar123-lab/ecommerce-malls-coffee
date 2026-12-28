@@ -7,10 +7,11 @@ button{cursor:pointer;font-weight:700;animation:none;transition:transform .2s ea
 
 header{background:#fff;position:sticky;top:0;z-index:100;padding:12px 18px;border-bottom:3px solid #1226b8}
 .top{display:flex;gap:12px;align-items:center}
-.search-box{flex:1;background:#eef2ff;border:2px solid #1226b8;padding:10px 16px;border-radius:8px}
+.search-box{flex:1;min-width:0;background:#eef2ff;border:2px solid #1226b8;padding:10px 16px;border-radius:8px}
 .search-box input{border:0;outline:0;background:transparent;width:100%;font-size:15px}
 .search-box:focus-within{outline:3px solid #ffd60a}
-.icon-btn{background:none;border:0;color:#1226b8;font-size:15px}
+.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.icon-btn{background:none;border:0;color:#1226b8;font-size:15px;white-space:nowrap;padding:8px 10px}
 
 .slider{position:relative;overflow:hidden;height:340px;background:#0a1f8f}
 .slides{display:flex;height:100%;transition:transform .5s ease}
@@ -170,10 +171,13 @@ main{padding:4px 18px}
 
   /* Header lebih ramping */
   header{ padding:10px 14px; }
-  .top{ gap:10px; }
-  .search-box{ padding:8px 12px; }
+  .top{ gap:8px; }
+  .header-actions{ gap:6px; }
+  .search-box{ padding:8px 10px; min-width:0; }
   .search-box input{ font-size:14px; }
-  .icon-btn{ font-size:13px; padding:6px; }
+  .icon-btn{ font-size:13px; padding:6px 8px; }
+  .loyalty-btn{ font-size:13px; padding:6px 11px !important; }
+  .loyalty-btn svg{ width:15px; height:12px; margin-right:4px !important; }
 
   /* Slider pas, ga kepotong caption */
   .slider{ height:210px; }
