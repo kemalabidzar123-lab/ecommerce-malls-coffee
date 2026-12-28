@@ -138,7 +138,7 @@ async function checkout(){
       items: cartItems,
       total: total
     });
-  if(error) console.error("Gagal simpan order:", error);
+  if(error) alert("Gagal simpan order: " + error.message);
 
   let text = "Halo Latin Coffee and Brunch, saya mau pesan:\n";
   cartItems.forEach(item => {
