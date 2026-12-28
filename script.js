@@ -12,8 +12,7 @@ const categories = [
   { id:"brunch", name:"Brunch" },
 ];
 
-let products = []; // diisi dari Supabase
-
+let products = [];
 const bundles = [
   { name:"Paket Energy Brunch", desc:"Latin Energy Kopi Susu + Dimsum Ayam (4 pcs)", price:30000, coret:36000, img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700" },
   { name:"Paket Kenyang Latin", desc:"Nasi Ayam Sambal Matah Reguler + Americano Black", price:32000, coret:35000, img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=700" },
@@ -28,21 +27,18 @@ const bundles = [
 let cartItems = [];
 let kategoriAktif = "all";
 const rupiah = (n) => "Rp " + n.toLocaleString("id-ID");
-const NOMOR_WA = "6281234567890";
+const NOMOR_WA = "6281234567890"; // GANTI nomor WA asli
 const JAM_BUKA = 8, JAM_TUTUP = 22;
 window.persenDiskon = 0;
 window.kodePromoAktif = "";
 
-// === AMBIL MENU DARI SUPABASE ===
+// === MENU ===
 async function loadMenu() {
-  const { data, error } = await supabaseClient
-    .from("products").select("*").order("id");
+  const { data, error } = await supabaseClient.from("products").select("*").order("id");
   if (error) { console.log("ERROR SUPABASE:", error); return; }
   products = data.map(p => ({ ...p, desc: p.description }));
-  console.log("MENU DARI SUPABASE:", products);
   render();
 }
-
 const katBox = document.getElementById("kategori");
 katBox.innerHTML = `<button class="active" onclick="filterMenu('all',this)">Semua</button>` +
   categories.map(c => `<button onclick="filterMenu('${c.id}',this)">${c.name}</button>`).join("");
@@ -64,15 +60,13 @@ function render() {
         <div class="foto-wrap"><img src="${p.img}" alt="${p.name}"></div>
         <div class="menu-info"><h3>${p.name}</h3><p>${p.desc}</p>
         <p class="price">${rupiah(price)}</p></div>
-        ${p.stock <= 0
-          ? `<span class="label-habis">HABIS</span>`
+        ${p.stock <= 0 ? `<span class="label-habis">HABIS</span>`
           : `<button class="btn-add" onclick="addToCart(${i})">+</button>`}
       </div>`;
     }).join("");
   });
   document.getElementById("kosong").style.display = ada ? "none" : "block";
 }
-
 function filterMenu(cat, btn) {
   kategoriAktif = cat;
   document.querySelectorAll(".kategori button").forEach(b => b.classList.remove("active"));
@@ -81,6 +75,7 @@ function filterMenu(cat, btn) {
 }
 function searchMenu(){ render(); }
 
+// === KERANJANG ===
 function tambahKeKeranjang(name, price, jumlah = 1, rincian = "") {
   const kunci = name + "|" + rincian;
   const sudahAda = cartItems.find(item => item.kunci === kunci);
@@ -119,175 +114,107 @@ function toggleCart(){
   const b = document.getElementById("cart-box");
   b.style.display = b.style.display === "block" ? "none" : "block";
 }
-async function checkout(){
+
+// === CHECKOUT: NAMA -> PAYMENT -> QR ===
+function checkout(){
   if(!cartItems.length) return;
-  const nama = prompt("Nama kamu buat pesanan ini?");
-  if(nama === null) return;
-  const waTab = window.open("", "_blank");
-  localStorage.setItem("pesananTerakhir", JSON.stringify(cartItems));
+  document.getElementById("stepNama").style.display = "block";
+  document.getElementById("stepPayment").style.display = "none";
+  document.getElementById("stepQR").style.display = "none";
+  document.getElementById("modalCheckout").style.display = "flex";
+  setTimeout(() => document.getElementById("namaPesanan").focus(), 100);
+}
+function tutupCheckout(){ document.getElementById("modalCheckout").style.display = "none"; }
+function kePayment(){
+  const nama = document.getElementById("namaPesanan").value.trim();
+  if(!nama){ alert("Isi nama pesanan dulu ya"); return; }
+  document.getElementById("totalPayment").innerText = rupiah(hitungTotal().total);
+  document.getElementById("stepNama").style.display = "none";
+  document.getElementById("stepPayment").style.display = "block";
+}
+function kembaliKeNama(){
+  document.getElementById("stepPayment").style.display = "none";
+  document.getElementById("stepNama").style.display = "block";
+}
+function tampilQR(){
+  const total = hitungTotal().total;
+  document.getElementById("totalQR").innerText = rupiah(total);
+  document.getElementById("gambarQR").src =
+    "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" +
+    encodeURIComponent("LATIN COFFEE - Total " + rupiah(total));
+  document.getElementById("stepPayment").style.display = "none";
+  document.getElementById("stepQR").style.display = "block";
+}
+function kembaliKePayment(){
+  document.getElementById("stepQR").style.display = "none";
+  document.getElementById("stepPayment").style.display = "block";
+}
+async function kirimOrder(metode){
+  const nama = document.getElementById("namaPesanan").value.trim();
   const { diskon, total } = hitungTotal();
-
   const { data: { user } } = await supabaseClient.auth.getUser();
-  if(!user){ alert("Login dulu ya buat checkout"); if(waTab) waTab.close(); return; }
-
-  const { error } = await supabaseClient
-    .from("orders")
-    .insert({
-      user_id: user.id,
-      customer_name: nama || "Tanpa nama",
-      items: cartItems,
-      total: total
-    });
+  if(!user){ alert("Log In dulu ya buat checkout"); tutupCheckout(); openModal('login'); return; }
+  const { error } = await supabaseClient.from("orders").insert({
+    user_id: user.id, customer_name: nama, items: cartItems, total: total
+  });
   if(error) alert("Gagal simpan order: " + error.message);
-
-  let text = "Halo Latin Coffee and Brunch, saya mau pesan:\n";
+  let text = `Halo Latin Coffee and Brunch, saya ${nama} mau pesan:\n`;
   cartItems.forEach(item => {
     text += `- ${item.jumlah}x ${item.name}` +
       (item.rincian ? ` (${item.rincian})` : "") +
       ` : ${rupiah(item.price * item.jumlah)}\n`;
   });
   if(diskon) text += `Diskon ${window.kodePromoAktif}: -${rupiah(diskon)}\n`;
-  text += `\nTotal: ${rupiah(total)}`;
-  const urlWA = `https://wa.me/${NOMOR_WA}?text=` + encodeURIComponent(text);
-  if(waTab) waTab.location.href = urlWA;
-  else window.open(urlWA);
+  text += `\nPembayaran: ${metode}\nTotal: ${rupiah(total)}`;
+  tutupCheckout();
+  window.open(`https://wa.me/${NOMOR_WA}?text=` + encodeURIComponent(text));
 }
+
+// === AUTH: LOG IN / SIGN IN / LOYALTY SIGN ===
 let modeForm = "login";
 function openModal(mode){
   modeForm = mode;
   document.getElementById("nama").style.display = mode === "login" ? "none" : "block";
   document.getElementById("wa").style.display = mode === "member" ? "block" : "none";
-  const errEl = document.getElementById("modal-error");
-  if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
-  if(mode==="login"){ document.getElementById("modal-title").innerText="Masuk"; document.getElementById("modal-desc").innerText="Masuk ke akun Latin Coffee lo."; }
-  if(mode==="register"){ document.getElementById("modal-title").innerText="Daftar Akun"; document.getElementById("modal-desc").innerText="Bikin akun biar pesan lebih cepet."; }
-  if(mode==="member"){ document.getElementById("modal-title").innerText="Daftar Member"; document.getElementById("modal-desc").innerText="Benefit: diskon 10% semua menu, promo ulang tahun, info menu baru duluan."; }
+  if(mode==="login"){ document.getElementById("modal-title").innerText="Log In"; document.getElementById("modal-desc").innerText="Log in ke akun Latin Coffee lo."; }
+  if(mode==="register"){ document.getElementById("modal-title").innerText="Sign In"; document.getElementById("modal-desc").innerText="Bikin akun biar pesan lebih cepet."; }
+  if(mode==="member"){ document.getElementById("modal-title").innerText="Loyalty Sign"; document.getElementById("modal-desc").innerText="Benefit: diskon 10% semua menu, promo ulang tahun, info menu baru duluan."; }
   document.getElementById("modal").style.display = "flex";
 }
-
 function closeModal(){ document.getElementById("modal").style.display = "none"; }
+function aturTombolAuth(sudahLogin){
+  const btn = document.getElementById("btnAuth");
+  const loyalty = document.getElementById("btnLoyalty");
+  btn.textContent = sudahLogin ? "Log Out" : "Log In";
+  btn.onclick = sudahLogin ? logout : () => openModal('login');
+  if(loyalty) loyalty.style.display =
+    localStorage.getItem("loyaltySign") === "1" ? "" : "none";
+}
+async function logout(){
+  await supabaseClient.auth.signOut();
+  aturTombolAuth(false);
+  if(window.tampilNotif) tampilNotif("Kamu sudah log out");
+}
+supabaseClient.auth.getSession().then(({data}) => aturTombolAuth(!!data.session));
 async function submitForm(){
-  const nama = document.getElementById("nama").value.trim();
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
-  const wa = document.getElementById("wa").value.trim();
-  const errEl = document.getElementById("modal-error");
-  const btn = document.getElementById("btn-submit-modal");
-
-  const tampilError = (pesan) => {
-    if (errEl) { errEl.textContent = pesan; errEl.style.display = "block"; }
-    if (window.tampilNotif) tampilNotif(pesan);
-  };
-
-  if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
-
-  if (!email || !password) {
-    tampilError("Email dan password wajib diisi");
-    return false;
-  }
-  if (modeForm !== "login" && !nama) {
-    tampilError("Nama lo isi dulu ya");
-    document.getElementById("nama").focus();
-    return false;
-  }
-
-  const teksAsli = btn ? btn.textContent : "Lanjut";
-  if (btn) { btn.disabled = true; btn.textContent = "Memproses..."; }
-
-  try {
-    if (modeForm === "login") {
-      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-      if (error) {
-        tampilError("Gagal masuk: " + error.message);
-        return false;
-      }
-      closeModal();
-      if (window.tampilNotif) tampilNotif("Berhasil masuk, selamat datang di Latin Coffee");
-      return true;
-    } else {
-      const { data, error } = await supabaseClient.auth.signUp({
-        email,
-        password,
-        options: {
-          data: {
-            full_name: nama,
-            ...(modeForm === "member" && wa ? { wa } : {})
-          }
-        }
-      });
-      if (error) {
-        tampilError("Gagal daftar: " + error.message);
-        return false;
-      }
-      closeModal();
-      const butuhKonfirmasi = data?.user && !data?.session;
-      if (window.tampilNotif) {
-        if (butuhKonfirmasi) {
-          tampilNotif("Pendaftaran berhasil! Cek email lo buat konfirmasi akun");
-        } else {
-          tampilNotif(modeForm === "member"
-            ? "Selamat, lo resmi jadi Member Latin Coffee"
-            : "Akun berhasil dibuat, selamat datang di Latin Coffee");
-        }
-      }
-      return true;
-    }
-  } catch (err) {
-    tampilError("Terjadi kesalahan: " + (err.message || err));
-    return false;
-  } finally {
-    if (btn) { btn.disabled = false; btn.textContent = teksAsli; }
-  }
+  if(!email || !password){ alert("Email sama password isi dulu ya"); return; }
+  let hasil;
+  if(modeForm === "login") hasil = await supabaseClient.auth.signInWithPassword({ email, password });
+  else hasil = await supabaseClient.auth.signUp({ email, password });
+  if(hasil.error){ alert(hasil.error.message); return; }
+  closeModal();
+  if(modeForm === "member") localStorage.setItem("loyaltySign", "1");
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  aturTombolAuth(!!session);
+  if(!session){ alert("Cek email kamu buat konfirmasi, habis itu Log In ya"); return; }
+  if(window.tampilNotif) tampilNotif(modeForm === "member"
+    ? "Selamat, kamu resmi jadi Member Latin Coffee"
+    : "Berhasil, selamat datang di Latin Coffee");
 }
 
-function updateAuthUI(session) {
-  const adaSession = !!session;
-  const btnDaftar = document.getElementById("btn-daftar");
-  const btnMasuk = document.getElementById("btn-masuk");
-  const btnKeluar = document.getElementById("btn-keluar");
-  if (btnDaftar) btnDaftar.style.display = adaSession ? "none" : "";
-  if (btnMasuk) btnMasuk.style.display = adaSession ? "none" : "";
-  if (btnKeluar) btnKeluar.style.display = adaSession ? "" : "none";
-}
-
-async function logout() {
-  const btnKeluar = document.getElementById("btn-keluar");
-  if (btnKeluar) btnKeluar.disabled = true;
-  try {
-    const { error } = await supabaseClient.auth.signOut();
-    if (error) {
-      if (window.tampilNotif) tampilNotif("Gagal keluar: " + error.message);
-      return;
-    }
-    updateAuthUI(null);
-    if (window.tampilNotif) tampilNotif("Berhasil keluar");
-  } catch (err) {
-    if (window.tampilNotif) tampilNotif("Gagal keluar: " + (err.message || err));
-  } finally {
-    if (btnKeluar) btnKeluar.disabled = false;
-  }
-}
-
-async function cekSession() {
-  try {
-    const { data, error } = await supabaseClient.auth.getSession();
-    if (error) {
-      console.log("ERROR SESSION SUPABASE:", error);
-      updateAuthUI(null);
-      return;
-    }
-    updateAuthUI(data?.session || null);
-  } catch (err) {
-    console.log("ERROR SESSION SUPABASE:", err);
-    updateAuthUI(null);
-  }
-}
-
-supabaseClient.auth.onAuthStateChange((_event, session) => {
-  updateAuthUI(session);
-});
-
-// Slider auto
+// === SLIDER ===
 let slideKe = 0;
 const slidesEl = document.getElementById("slides");
 const totalSlide = slidesEl.children.length;
@@ -305,7 +232,7 @@ function pindahSlide(i) {
 pindahSlide(0);
 setInterval(() => pindahSlide((slideKe + 1) % totalSlide), 3000);
 
-// Bundling
+// === BUNDLING ===
 const track = document.getElementById("bundle-track");
 track.innerHTML = bundles.map((b, i) => `
   <div class="bundle-card" data-nama="${b.name}">
@@ -321,12 +248,12 @@ function addBundle(i) {
   if (window.tampilNotif) tampilNotif(b.name + " masuk keranjang. Hemat " + rupiah(b.coret - b.price));
 }
 
-// Sheet opsi
+// === SHEET OPSI ===
 document.addEventListener("click", (e) => {
   if (e.target.id !== "masukKeranjang") return;
+  if (typeof menuDipilih === "undefined") return;
   e.stopPropagation();
-  const ambil = (grup) =>
-    document.querySelector(`[data-grup='${grup}'] .opsi.aktif`)?.textContent.trim();
+  const ambil = (grup) => document.querySelector(`[data-grup='${grup}'] .opsi.aktif`)?.textContent.trim();
   const note = document.getElementById("sheetNote").value.trim() || null;
   let rincian = "";
   if (window.tipeMenu === "minuman") {
@@ -339,13 +266,12 @@ document.addEventListener("click", (e) => {
         .map(o => o.textContent.replace(/ \+Rp[\d.]+/, "").trim()),
       note].filter(Boolean).join(", ");
   } else rincian = note || "";
-  tambahKeKeranjang(menuDipilih.nama, totalSheet() / menuDipilih.jumlah,
-    menuDipilih.jumlah, rincian);
+  tambahKeKeranjang(menuDipilih.nama, totalSheet() / menuDipilih.jumlah, menuDipilih.jumlah, rincian);
   tutupSheet();
   if (window.tampilNotif) tampilNotif(menuDipilih.nama + " masuk keranjang");
 }, true);
 
-// Rekomendasi search
+// === REKOMENDASI SEARCH ===
 const kolomSearch = document.getElementById("search");
 const kotakSaran = document.createElement("div");
 kotakSaran.style.cssText =
@@ -386,8 +312,7 @@ function lompatKeProduk(nama) {
   kotakSaran.style.display = "none";
   kolomSearch.value = "";
   kategoriAktif = "all";
-  document.querySelectorAll(".kategori button").forEach((b, i) =>
-    b.classList.toggle("active", i === 0));
+  document.querySelectorAll(".kategori button").forEach((b, i) => b.classList.toggle("active", i === 0));
   render();
   const kartu = document.querySelector(`[data-nama="${nama}"]`);
   if (!kartu) return;
@@ -398,44 +323,26 @@ function lompatKeProduk(nama) {
   setTimeout(() => kartu.classList.remove("disorot"), 1800);
 }
 document.addEventListener("click", (e) => {
-  if (e.target !== kolomSearch && !kotakSaran.contains(e.target))
-    kotakSaran.style.display = "none";
+  if (e.target !== kolomSearch && !kotakSaran.contains(e.target)) kotakSaran.style.display = "none";
 });
 window.addEventListener("scroll", () => {
   if (kotakSaran.style.display === "block") posisikanSaran();
 }, { passive:true });
 
-// Foto cadangan
-const FOTO_CADANGAN =
-  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiZd49ObWRPRmtkCtf3lx0WWPa9PquQtcDq1MGp14Y7iPbAVShq-uoRBoD&s=10";
+// === FOTO CADANGAN ===
+const FOTO_CADANGAN = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiZd49ObWRPRmtkCtf3lx0WWPa9PquQtcDq1MGp14Y7iPbAVShq-uoRBoD&s=10";
 document.addEventListener("error", (e) => {
   const el = e.target;
   if (el.tagName === "IMG" && !el.src.includes("1461023058943")) el.src = FOTO_CADANGAN;
 }, true);
-document.querySelectorAll("img").forEach((img) => {
-  if (img.complete && img.naturalWidth === 0 && !img.src.includes("1461023058943"))
-    img.src = FOTO_CADANGAN;
-});
 
-// Status buka/tutup (yang tadi merah, udah dibenerin)
-(function statusBuka() {
-  const jam = new Date().getHours();
-  const buka = jam >= JAM_BUKA && jam < JAM_TUTUP;
-  const el = document.createElement("p");
-  el.className = "status-buka " + (buka ? "buka" : "tutup");
-  el.textContent = buka ? "We Are Open" : "We Are Closed";
-  document.querySelector(".resto-info").appendChild(el);
-})();
-
-// Kode promo
+// === KODE PROMO ===
 (function kodePromo() {
   const DAFTAR_KODE = { "LATIN10": 0.10, "MAHASISWA": 0.15, "NUGAS": 0.05 };
   const box = document.createElement("div");
   box.className = "kode-promo";
-  box.innerHTML = `
-    <input id="inputKode" placeholder="Kode promo" autocomplete="off">
-    <button id="pakaiKode">Pakai</button>
-    <p id="pesanKode"></p>`;
+  box.innerHTML = `<input id="inputKode" placeholder="Kode promo" autocomplete="off">
+    <button id="pakaiKode">Pakai</button><p id="pesanKode"></p>`;
   const items = document.getElementById("cart-items");
   items.parentNode.insertBefore(box, items);
   document.getElementById("pakaiKode").onclick = () => {
@@ -456,22 +363,7 @@ document.querySelectorAll("img").forEach((img) => {
   };
 })();
 
-// Pesan ulang
-(function tombolPesanUlang() {
-  const riwayat = JSON.parse(localStorage.getItem("pesananTerakhir") || "[]");
-  if (!riwayat.length) return;
-  const btn = document.createElement("button");
-  btn.className = "btn-pesan-ulang";
-  btn.textContent = "Pesan Ulang yang Kemarin";
-  btn.onclick = () => {
-    riwayat.forEach(item =>
-      tambahKeKeranjang(item.name, item.price, item.jumlah, item.rincian));
-    if (window.tampilNotif) tampilNotif("Pesanan kemarin masuk keranjang");
-  };
-  document.querySelector(".bundling").prepend(btn);
-})();
-
-// Reservasi dan lokasi
+// === RESERVASI DAN LOKASI ===
 (function reservasiDanLokasi() {
   const hariIni = new Date().toISOString().split("T")[0];
   const section = document.createElement("section");
@@ -487,11 +379,9 @@ document.querySelectorAll("img").forEach((img) => {
     </div>
     <button id="kirimReservasi">Kirim Reservasi ke WhatsApp</button>
     <h2 class="judul-lokasi">Lokasi dan Jam Buka</h2>
-    <p>Latin Coffee and Brunch<br>
-    Buka setiap hari jam ${JAM_BUKA}.00 sampai ${JAM_TUTUP}.00</p>
+    <p>Latin Coffee and Brunch<br>Buka setiap hari jam ${JAM_BUKA}.00 sampai ${JAM_TUTUP}.00</p>
     <a class="btn-rute" target="_blank" rel="noopener"
-       href="https://www.google.com/maps/search/?api=1&query=Latin+Coffee+and+Brunch">
-       Rute ke Sini</a>`;
+       href="https://www.google.com/maps/search/?api=1&query=Latin+Coffee+and+Brunch">Rute ke Sini</a>`;
   document.querySelector("main").after(section);
   document.getElementById("kirimReservasi").onclick = () => {
     const nama = document.getElementById("rsvNama").value.trim();
@@ -504,6 +394,4 @@ document.querySelectorAll("img").forEach((img) => {
   };
 })();
 
-// Terakhir: cek session dan ambil menu dari server
-cekSession();
 loadMenu();

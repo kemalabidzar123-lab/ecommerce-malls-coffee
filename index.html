@@ -39,16 +39,7 @@ img{
     <div class="search-box">
       <input type="text" id="search" placeholder="Cari di Latin Coffee..." oninput="searchMenu()">
     </div>
-    <div class="header-actions">
-      <button class="icon-btn" id="btn-daftar" type="button" onclick="openModal('register')">Daftar</button>
-      <button class="icon-btn" id="btn-masuk" type="button" onclick="openModal('login')">Masuk</button>
-      <button class="icon-btn" id="btn-keluar" type="button" onclick="logout()" style="display:none">Keluar</button>
-      <button class="loyalty-btn" id="btn-loyalty" type="button">
-        <svg width="20" height="16" viewBox="0 0 120 90" fill="none"
-          style="vertical-align:-3px;margin-right:6px">
-          <path d="M6 48 L58 12 L112 48 L92 82 L24 82 Z" fill="currentColor"/>
-        </svg>Loyalty</button>
-    </div>
+    <button class="icon-btn" id="btnAuth" onclick="openModal('login')">Log In</button>
   </div>
 </header>
 
@@ -78,7 +69,7 @@ img{
     </div>
     <p>Tempat lo isi energi dan tarik napas sebelum kembali berlayar</p>
     <p class="promo">Daftarkan Loyalty untuk dapatkan benefit.</p>
-    <button class="btn-member" onclick="openModal('member')">Loyalty Sign (Get Benefit)</button>
+    <button class="btn-member" id="btnLoyalty" onclick="openModal('member')" style="display:none">Loyalty Sign (Get Benefit)</button>
   </div>
 </section>
 
@@ -112,14 +103,45 @@ img{
 <div id="modal" class="modal">
   <div class="modal-content">
     <span class="close" onclick="closeModal()">✕</span>
-    <h2 id="modal-title">Masuk</h2>
+    <h2 id="modal-title">Log In</h2>
     <p id="modal-desc"></p>
     <input type="text" id="nama" placeholder="Nama lengkap">
     <input type="email" id="email" placeholder="Email">
     <input type="password" id="password" placeholder="Password">
     <input type="text" id="wa" placeholder="No WhatsApp" style="display:none">
-    <p id="modal-error" style="display:none;color:#b00020;font-size:14px;font-weight:700;margin-top:10px"></p>
-    <button class="btn-green full" id="btn-submit-modal" onclick="submitForm()">Lanjut</button>
+    <button class="btn-green full" onclick="submitForm()">Lanjut</button>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button type="button" style="flex:1" onclick="openModal('login')">Log In</button>
+      <button type="button" style="flex:1" onclick="openModal('register')">Sign In</button>
+      <button type="button" style="flex:1" onclick="openModal('member')">Loyalty Sign</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalCheckout" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="tutupCheckout()">✕</span>
+    <div id="stepNama">
+      <h2>Nama Pesanan</h2>
+      <p>Nama ini yang dipanggil pas pesanan siap.</p>
+      <input type="text" id="namaPesanan" placeholder="Contoh: Kemal">
+      <button class="btn-green full" onclick="kePayment()">Lanjut ke Pembayaran</button>
+    </div>
+    <div id="stepPayment" style="display:none">
+      <h2>Pilih Pembayaran</h2>
+      <p>Total: <b id="totalPayment"></b></p>
+      <button class="btn-green full" onclick="tampilQR()">Bayar Pakai QR</button>
+      <button class="full" style="margin-top:8px" onclick="kirimOrder('Tunai')">Bayar Tunai di Kasir</button>
+      <button class="full" style="margin-top:8px" onclick="kembaliKeNama()">Cancel</button>
+    </div>
+    <div id="stepQR" style="display:none;text-align:center">
+      <h2>Scan QR</h2>
+      <p>Total: <b id="totalQR"></b></p>
+      <img id="gambarQR" style="width:240px;height:240px" alt="QR Pembayaran">
+      <p>Habis bayar, klik tombol di bawah ya.</p>
+      <button class="btn-green full" onclick="kirimOrder('QR')">Saya Sudah Bayar</button>
+      <button class="full" style="margin-top:8px" onclick="kembaliKePayment()">Cancel</button>
+    </div>
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -870,10 +892,15 @@ function gambarLoyalty(){
 }
 gambarLoyalty();
 
-// Handler tombol Loyalty di header
-const tombolLoyaltyHeader = document.getElementById("btn-loyalty");
-if (tombolLoyaltyHeader) {
-  tombolLoyaltyHeader.onclick = (e) => {
+// Tombol Masuk pojok kanan atas jadi tombol Loyalty ikon perahu
+const tombolMasuk = document.querySelector(".icon-btn");
+if (tombolMasuk) {
+  tombolMasuk.innerHTML = `
+    <svg width="20" height="16" viewBox="0 0 120 90" fill="none"
+      style="vertical-align:-3px;margin-right:6px">
+      <path d="M6 48 L58 12 L112 48 L92 82 L24 82 Z" fill="currentColor"/>
+    </svg>Loyalty`;
+  tombolMasuk.onclick = (e) => {
     e.preventDefault();
     e.stopPropagation();
     document.getElementById("halamanLoyalty").classList.add("tampil");
@@ -1054,7 +1081,7 @@ function animasiMasukLoyalty(){
 }
 
 // Jalan tiap halaman loyalty dibuka
-const tombolLoyalty = document.getElementById("btn-loyalty");
+const tombolLoyalty = document.querySelector(".icon-btn");
 if (tombolLoyalty) {
   tombolLoyalty.addEventListener("click", () => {
     setTimeout(animasiMasukLoyalty, 60);
@@ -1628,21 +1655,24 @@ function nolkanLoyalty(){
 }
 
 const submitFormAsli = window.submitForm;
-window.submitForm = async function(){
+window.submitForm = function(){
   const judulModal = document.getElementById("modal-title").textContent.trim();
   if (!/daftar member/i.test(judulModal)) {
-    if (submitFormAsli) return await submitFormAsli();
-    return false;
+    if (submitFormAsli) submitFormAsli();
+    return;
   }
 
-  const berhasil = submitFormAsli ? await submitFormAsli() : false;
-  if (!berhasil) return false;
-
   const nama = document.getElementById("nama").value.trim();
+  if (!nama) {
+    tampilNotif("Nama lo isi dulu ya");
+    document.getElementById("nama").focus();
+    return;
+  }
 
-  // Jalanin transisi perahu setelah daftar member berhasil
+  // Tutup modal, jalanin transisi perahu
+  if (window.closeModal) closeModal();
   document.getElementById("teksSelamatJudul").textContent =
-    "Selamat berlayar, " + (nama ? nama.split(" ")[0] : "Member");
+    "Selamat berlayar, " + nama.split(" ")[0];
   const transisi = document.getElementById("transisiMember");
   transisi.classList.remove("tampil");
   void transisi.offsetWidth;
@@ -1656,12 +1686,11 @@ window.submitForm = async function(){
     transisi.classList.remove("tampil");
     setTimeout(() => halaman.classList.remove("masuk-unik"), 600);
   }, 2300);
-  return true;
 };
 </script>
 <style>
 /* Frame tombol Loyalty */
-.loyalty-btn{
+.icon-btn{
   position:relative !important;
   overflow:visible !important;
   border:2px solid #1226b8 !important;
@@ -1669,10 +1698,9 @@ window.submitForm = async function(){
   background:#fff !important;
   color:#1226b8 !important;
   padding:9px 18px !important;
-  white-space:nowrap;
   box-shadow:0 0 0 3px #fff, 0 0 0 5px #dbe1f5, 0 8px 18px rgba(18,38,184,.16) !important;
 }
-.loyalty-btn:active{
+.icon-btn:active{
   background:#1226b8 !important;
   color:#fff !important;
 }
@@ -1692,7 +1720,7 @@ header, .top{ overflow:visible !important; }
 
 <script>
 function pasangBadgeLoyalty(){
-  const tombol = document.getElementById("btn-loyalty");
+  const tombol = document.querySelector(".icon-btn");
   if (!tombol) return;
   let badge = tombol.querySelector(".badge-loyalty");
   if (!badge) {
