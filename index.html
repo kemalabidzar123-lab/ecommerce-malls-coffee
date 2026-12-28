@@ -39,7 +39,7 @@ img{
     <div class="search-box">
       <input type="text" id="search" placeholder="Cari di Latin Coffee..." oninput="searchMenu()">
     </div>
-    <button class="icon-btn" onclick="openModal('login')">Masuk</button>
+    <button class="icon-btn" id="btnAuth" onclick="openModal('login')">Masuk</button>
   </div>
 </header>
 
@@ -106,10 +106,17 @@ img{
     <h2 id="modal-title">Masuk</h2>
     <p id="modal-desc"></p>
     <input type="text" id="nama" placeholder="Nama lengkap">
-    <input type="email" placeholder="Email">
-    <input type="password" placeholder="Password">
-    <input type="text" id="wa" placeholder="No WhatsApp" style="display:none">
-    <button class="btn-green full" onclick="submitForm()">Lanjut</button>
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+<input type="text" id="wa" placeholder="No WhatsApp" style="display:none">
+   <button class="btn-green full" onclick="submitForm()">Lanjut</button>
+<div style="display:flex;gap:8px;margin-top:10px">
+  <button type="button" style="flex:1" onclick="openModal('login')">Masuk</button>
+  <button type="button" style="flex:1" onclick="openModal('register')">Daftar</button>
+  <button type="button" style="flex:1" onclick="openModal('member')">Member</button>
+</div>
+
+</p>
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

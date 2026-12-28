@@ -162,13 +162,31 @@ function openModal(mode){
   if(mode==="member"){ document.getElementById("modal-title").innerText="Daftar Member"; document.getElementById("modal-desc").innerText="Benefit: diskon 10% semua menu, promo ulang tahun, info menu baru duluan."; }
   document.getElementById("modal").style.display = "flex";
 }
+
 function closeModal(){ document.getElementById("modal").style.display = "none"; }
-function submitForm(){
+async function submitForm(){
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  if(!email || !password){ alert("Email sama password isi dulu ya"); return; }
+
+  let hasil;
+  if(modeForm === "login"){
+    hasil = await supabaseClient.auth.signInWithPassword({ email, password });
+  } else {
+    hasil = await supabaseClient.auth.signUp({ email, password });
+  }
+
+  if(hasil.error){ alert(hasil.error.message); return; }
+
   closeModal();
+    alert("user: " + hasil.data.user.email);
+  document.getElementById("btnAuth").textContent =
+    hasil.data.user.email.split("@")[0];
   if (window.tampilNotif) tampilNotif(modeForm === "member"
     ? "Selamat, lo resmi jadi Member Latin Coffee"
     : "Berhasil, selamat datang di Latin Coffee");
 }
+
 
 // Slider auto
 let slideKe = 0;
@@ -388,4 +406,4 @@ document.querySelectorAll("img").forEach((img) => {
 })();
 
 // Terakhir: ambil menu dari server
-loadMenu();
+loadMenu()
