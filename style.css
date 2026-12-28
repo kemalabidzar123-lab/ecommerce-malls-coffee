@@ -256,3 +256,219 @@ main{padding:4px 18px}
 .judul-lokasi{margin-top:36px}
 .btn-rute{display:inline-block;padding:13px 22px;border:2px solid #1226b8;border-radius:10px;background:#fff;color:#1226b8;font-weight:800;text-decoration:none}
 @media(min-width:800px){.reservasi{padding:32px 60px 8px}}
+.loyalty-perahu svg{ width:170px !important; height:auto !important; display:block; margin:0 auto; }
+.loyalty-progress{ display:block !important; text-align:center !important; line-height:1.5 !important; }
+.loyalty-progress b{ display:inline !important; }
+.loyalty-progress p{ margin:6px 0 0 !important; }
+.loyalty-butuh{ display:block !important; margin:16px 20px 10px !important; line-height:1.5 !important; }
+.loyalty-level{ margin-top:8px !important; }
+.tombol-auth {
+  flex: 1;
+  padding: 12px 8px;
+  border: 1.5px solid #d7dce6;
+  border-radius: 999px;
+  background: #fff;
+  color: #1b2a4a;
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.tombol-auth:hover {
+  border-color: #0b2bb5;
+  color: #0b2bb5;
+  transform: translateY(-1px);
+}
+
+.tombol-auth.aktif {
+  background: #0b2bb5;
+  border-color: #0b2bb5;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(11, 43, 181, .35);
+}
+
+.tombol-auth.loyalty {
+  border-color: #e3b341;
+  color: #8a6414;
+  background: #fffaf0;
+}
+
+.tombol-auth.loyalty:hover {
+  background: #e3b341;
+  border-color: #e3b341;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(227, 179, 65, .45);
+}
+/* Modal di tengah layar */
+#modal,
+.modal {
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 15, 35, .55);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  animation: modalFadeIn .3s ease both;
+}
+
+/* Kotak modalnya */
+#modal > div,
+.modal > div {
+  width: 100%;
+  max-width: 430px;
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: auto;
+  animation: modalNaik .35s cubic-bezier(.21, 1.02, .73, 1) both;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes modalNaik {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+/* Animasi badge loyalty pas energi nambah */
+@keyframes badgeEnergiNambah{
+  0%{ transform:scale(1) rotate(0deg); }
+  30%{ transform:scale(1.55) rotate(-10deg); background:#1226b8; }
+  55%{ transform:scale(.9) rotate(7deg); }
+  75%{ transform:scale(1.25) rotate(-4deg); }
+  100%{ transform:scale(1) rotate(0deg); }
+}
+.badge-loyalty.nambah{
+  animation:badgeEnergiNambah .65s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 0 0 5px rgba(201,154,46,.35), 0 8px 18px rgba(201,154,46,.55) !important;
+}
+@keyframes energiTerbang{
+  0%{ opacity:0; transform:translate(-50%, 0) scale(.8); }
+  20%{ opacity:1; transform:translate(-50%, -14px) scale(1.15); }
+  100%{ opacity:0; transform:translate(-50%, -46px) scale(1); }
+}
+.energi-terbang{
+  position:absolute; right:-7px; top:-14px; z-index:20;
+  color:#c99a2e; font-weight:800; font-size:15px;
+  pointer-events:none; white-space:nowrap;
+  text-shadow:0 2px 8px rgba(255,255,255,.9);
+  animation:energiTerbang 1.15s ease-out forwards;
+}
+@keyframes tombolLoyaltyGoyang{
+  0%,100%{ transform:rotate(0deg); }
+  25%{ transform:rotate(-3deg); }
+  55%{ transform:rotate(3deg); }
+  80%{ transform:rotate(-1.5deg); }
+}
+.icon-btn.energi-nambah{
+  animation:tombolLoyaltyGoyang .55s ease;
+}
+.badge-loyalty{
+  display:inline-block;
+}
+.icon-btn{
+  position:relative;
+}
+/* Modal error proper, pengganti alert browser */
+.modal-error{
+  display:none; position:fixed; inset:0; z-index:2000;
+  align-items:center; justify-content:center; padding:20px;
+  background:rgba(10,15,35,.55); backdrop-filter:blur(4px);
+}
+.modal-error.tampil{ display:flex; }
+.kotak-error{
+  width:100%; max-width:360px; background:#fff; border-radius:18px;
+  padding:28px 24px; text-align:center;
+  box-shadow:0 24px 60px rgba(10,31,143,.35);
+  animation:errorGoyang .45s ease, modalNaik .3s ease;
+}
+@keyframes errorGoyang{
+  0%,100%{ transform:translateX(0); }
+  20%{ transform:translateX(-9px); }
+  40%{ transform:translateX(9px); }
+  60%{ transform:translateX(-6px); }
+  80%{ transform:translateX(6px); }
+}
+.ikon-error{
+  width:58px; height:58px; margin:0 auto 14px; border-radius:50%;
+  background:#fdecea; color:#b00020; font-size:30px; font-weight:800;
+  display:flex; align-items:center; justify-content:center;
+}
+.kotak-error h3{ color:#0a1f8f; font-size:21px; margin-bottom:8px; }
+.kotak-error p{ color:#555; line-height:1.5; }
+.kotak-error button{
+  width:100%; margin-top:20px; padding:14px; border:0; border-radius:10px;
+  background:#1226b8; color:#fff; font-size:16px;
+}
+/* Halaman sapaan habis Log In */
+.sapaan-login{
+  display:none; position:fixed; inset:0; z-index:3000; overflow:hidden;
+  background:linear-gradient(180deg,#1226b8 0%,#0a1f8f 55%,#06145c 100%);
+  color:#fff; text-align:center;
+}
+.sapaan-login.tampil{ display:block; animation:modalFadeIn .35s ease both; }
+.sapaan-login.hilang{ animation:none; opacity:0; transition:opacity .6s ease; }
+.sapaan-isi{ position:relative; z-index:3; padding:16vh 24px 0; }
+.sapaan-kecil{
+  letter-spacing:4px; font-size:13px; font-weight:800; color:#ffd60a;
+  animation:sapaanNaik .7s .15s ease both;
+}
+.sapaan-nama{ font-size:52px; line-height:1.1; margin:12px 0; }
+.sapaan-nama span{
+  display:inline-block; opacity:0;
+  animation:hurufLoncat .65s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+@keyframes hurufLoncat{
+  0%{ opacity:0; transform:translateY(34px) rotate(-8deg) scale(.6); }
+  100%{ opacity:1; transform:translateY(0) rotate(0) scale(1); }
+}
+.sapaan-sub{ color:#dbe4ff; font-size:17px; animation:sapaanNaik .7s .9s ease both; }
+@keyframes sapaanNaik{
+  from{ opacity:0; transform:translateY(18px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+.sapaan-login button{
+  margin-top:28px; padding:15px 34px; border:0; border-radius:999px;
+  background:#c99a2e; color:#fff; font-size:17px;
+  box-shadow:0 14px 30px rgba(201,154,46,.45);
+  animation:sapaanNaik .7s 1.15s ease both;
+}
+.sapaan-perahu{
+  position:absolute; left:-140px; bottom:19vh; z-index:2; font-size:92px;
+  animation:perahuLewat 3.6s ease-in-out forwards;
+}
+@keyframes perahuLewat{
+  0%{ left:-140px; transform:translateY(0) rotate(-3deg); }
+  50%{ transform:translateY(-16px) rotate(3deg); }
+  100%{ left:calc(100% + 40px); transform:translateY(0) rotate(-3deg); }
+}
+.sapaan-ombak{
+  position:absolute; left:0; right:0; bottom:-30px; height:24vh; z-index:1;
+  background:radial-gradient(circle at 30px -8px, transparent 34px, rgba(255,255,255,.16) 35px);
+  background-size:64px 64px;
+  animation:ombakGeser 2.6s linear infinite;
+}
+@keyframes ombakGeser{
+  from{ background-position-x:0; }
+  to{ background-position-x:64px; }
+}
+.sapaan-bintang{
+  position:absolute; color:#ffd60a; z-index:1; opacity:0;
+  animation:bintangKelip 1.8s ease-in-out infinite;
+}
+@keyframes bintangKelip{
+  0%,100%{ opacity:.15; transform:scale(.7); }
+  50%{ opacity:1; transform:scale(1.25); }
+}
+@media(max-width:700px){ .sapaan-nama{ font-size:38px; } .sapaan-perahu{ font-size:68px; } }

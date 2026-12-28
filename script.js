@@ -115,49 +115,56 @@ function toggleCart(){
   b.style.display = b.style.display === "block" ? "none" : "block";
 }
 
-// === CHECKOUT: NAMA -> PAYMENT -> QR ===
+// === CHECKOUT: NAMA -> BAYAR ===
+// Sesuai HTML: stepNama, inputNama, stepBayar, ringkasanPesanan,
+// pilihanMetode, areaQR, qrImg, btnSudahBayar
+let metodeDipilih = "";
+const modalBoxEl = () => document.getElementById("stepNama").parentElement.parentElement;
+
 function checkout(){
   if(!cartItems.length) return;
-  document.getElementById("stepNama").style.display = "block";
-  document.getElementById("stepPayment").style.display = "none";
-  document.getElementById("stepQR").style.display = "none";
-  document.getElementById("modalCheckout").style.display = "flex";
-  setTimeout(() => document.getElementById("namaPesanan").focus(), 100);
+  metodeDipilih = "";
+  document.querySelectorAll(".metode").forEach(b => b.classList.remove("aktif"));
+  document.getElementById("stepNama").classList.remove("hidden");
+  document.getElementById("stepBayar").classList.add("hidden");
+  document.getElementById("areaQR").classList.add("hidden");
+  modalBoxEl().style.display = "flex";
+  setTimeout(() => document.getElementById("inputNama").focus(), 100);
 }
-function tutupCheckout(){ document.getElementById("modalCheckout").style.display = "none"; }
-function kePayment(){
-  const nama = document.getElementById("namaPesanan").value.trim();
+function tutupModal(){ modalBoxEl().style.display = "none"; }
+function lanjutKeBayar(){
+  const nama = document.getElementById("inputNama").value.trim();
   if(!nama){ alert("Isi nama pesanan dulu ya"); return; }
-  document.getElementById("totalPayment").innerText = rupiah(hitungTotal().total);
-  document.getElementById("stepNama").style.display = "none";
-  document.getElementById("stepPayment").style.display = "block";
+  const { diskon, total } = hitungTotal();
+  document.getElementById("ringkasanPesanan").innerText =
+    nama + ", total pesanan lo " + rupiah(total) +
+    (diskon ? " (udah diskon " + rupiah(diskon) + ")" : "") +
+    ". Pilih metode bayarnya:";
+  document.getElementById("stepNama").classList.add("hidden");
+  document.getElementById("stepBayar").classList.remove("hidden");
 }
-function kembaliKeNama(){
-  document.getElementById("stepPayment").style.display = "none";
-  document.getElementById("stepNama").style.display = "block";
-}
-function tampilQR(){
-  const total = hitungTotal().total;
-  document.getElementById("totalQR").innerText = rupiah(total);
-  document.getElementById("gambarQR").src =
+function pilihMetode(el){
+  metodeDipilih = el.dataset.metode;
+  document.querySelectorAll(".metode").forEach(b => b.classList.toggle("aktif", b === el));
+  document.getElementById("qrImg").src =
     "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" +
-    encodeURIComponent("LATIN COFFEE - Total " + rupiah(total));
-  document.getElementById("stepPayment").style.display = "none";
-  document.getElementById("stepQR").style.display = "block";
+    encodeURIComponent("LATIN COFFEE - " + metodeDipilih + " - Total " + rupiah(hitungTotal().total));
+  document.getElementById("areaQR").classList.remove("hidden");
+  setTimeout(() => {
+    const target = document.getElementById("btnSudahBayar") || document.getElementById("areaQR");
+    target.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, 50);
 }
-function kembaliKePayment(){
-  document.getElementById("stepQR").style.display = "none";
-  document.getElementById("stepPayment").style.display = "block";
-}
-async function kirimOrder(metode){
-  const nama = document.getElementById("namaPesanan").value.trim();
+async function sudahBayar(){
+  const nama = document.getElementById("inputNama").value.trim();
+  if(!metodeDipilih){ alert("Pilih metode bayar dulu ya"); return; }
   const { diskon, total } = hitungTotal();
   const { data: { user } } = await supabaseClient.auth.getUser();
-  if(!user){ alert("Log In dulu ya buat checkout"); tutupCheckout(); openModal('login'); return; }
+  if(!user){ alert("Log In dulu ya buat checkout"); tutupModal(); openModal('login'); return; }
   const { error } = await supabaseClient.from("orders").insert({
     user_id: user.id, customer_name: nama, items: cartItems, total: total
   });
-  if(error) alert("Gagal simpan order: " + error.message);
+  if(error){ alert("Gagal simpan order: " + error.message); return; }
   let text = `Halo Latin Coffee and Brunch, saya ${nama} mau pesan:\n`;
   cartItems.forEach(item => {
     text += `- ${item.jumlah}x ${item.name}` +
@@ -165,8 +172,11 @@ async function kirimOrder(metode){
       ` : ${rupiah(item.price * item.jumlah)}\n`;
   });
   if(diskon) text += `Diskon ${window.kodePromoAktif}: -${rupiah(diskon)}\n`;
-  text += `\nPembayaran: ${metode}\nTotal: ${rupiah(total)}`;
-  tutupCheckout();
+  text += `\nPembayaran: ${metodeDipilih}\nTotal: ${rupiah(total)}`;
+  cartItems = [];
+  updateCart();
+  tutupModal();
+  if(window.tampilNotif) tampilNotif("Pembayaran diterima. Pesanan lo lagi dibuat");
   window.open(`https://wa.me/${NOMOR_WA}?text=` + encodeURIComponent(text));
 }
 
@@ -197,12 +207,18 @@ async function logout(){
 }
 supabaseClient.auth.getSession().then(({data}) => aturTombolAuth(!!data.session));
 async function submitForm(){
+  const nama = document.getElementById("nama").value.trim();
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   if(!email || !password){ alert("Email sama password isi dulu ya"); return; }
+  if(modeForm !== "login" && !nama){ alert("Nama lengkap isi dulu ya"); return; }
   let hasil;
   if(modeForm === "login") hasil = await supabaseClient.auth.signInWithPassword({ email, password });
-  else hasil = await supabaseClient.auth.signUp({ email, password });
+  else hasil = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: { data: { full_name: nama } }
+  });
   if(hasil.error){ alert(hasil.error.message); return; }
   closeModal();
   if(modeForm === "member") localStorage.setItem("loyaltySign", "1");
@@ -395,3 +411,266 @@ document.addEventListener("error", (e) => {
 })();
 
 loadMenu();
+// === BARU: PAYMENT -> MODAL NAMA -> SIMPAN KE SUPABASE ===
+window.addEventListener("DOMContentLoaded", () => {
+  console.log("SCRIPT BARU JALAN");
+  let lagiSimpan = false;
+
+  // Habis klik Saya Sudah Bayar, paksa modal Nama kebuka
+  document.getElementById("sudahBayar").addEventListener("click", () => {
+    const panelEwallet = document.getElementById("detailEwallet");
+    if (panelEwallet && panelEwallet.classList.contains("tampil")) {
+      const nomor = document.getElementById("nomorEwallet").value.replace(/[\s-]/g, "");
+      if (!/^08\d{8,12}$/.test(nomor)) return;
+    }
+    setTimeout(() => {
+      document.getElementById("stepNama").style.display = "block";
+      document.getElementById("stepPayment").style.display = "none";
+      document.getElementById("stepQR").style.display = "none";
+      document.getElementById("modalCheckout").style.display = "flex";
+      document.getElementById("namaPesanan").focus();
+    }, 120);
+  });
+
+  // Klik Selesai: ambil alih, jangan klik sudahBayar lagi
+  document.addEventListener("click", async (e) => {
+    const tombol = e.target.closest("button");
+    console.log("KLIK:", tombol ? tombol.textContent.trim() : "bukan tombol");
+    if (!tombol || tombol.textContent.trim() !== "Selesai") return;
+    if (!tombol.closest("#stepNama")) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (lagiSimpan) return;
+
+    const nama = document.getElementById("namaPesanan").value.trim();
+    if (!nama) {
+      tampilNotif("Isi nama pesanan dulu ya");
+      document.getElementById("namaPesanan").focus();
+      return;
+    }
+
+    lagiSimpan = true;
+    tombol.textContent = "Menyimpan...";
+
+    const total = totalBayar ||
+      Number(document.getElementById("cart-total").textContent.replace(/\./g, "") || 0);
+    const items = cartItems.length ? cartItems :
+      [...document.querySelectorAll("#cart-items .baris-keranjang, #cart-items .cart-item")]
+        .map((baris) => ({ name: baris.textContent.trim().replace(/\s+/g, " ") }));
+
+    const { data: { user } } = await supabaseClient.auth.getUser();
+    if (!user) {
+      lagiSimpan = false;
+      tombol.textContent = "Selesai";
+      alert("Log In dulu ya, biar pesanan atas nama " + nama + " kesimpan");
+      document.getElementById("modalCheckout").style.display = "none";
+      openModal("login");
+      return;
+    }
+
+    const { data, error } = await supabaseClient
+      .from("orders")
+      .insert({
+        user_id: user.id,
+        customer_name: nama,
+        items: items,
+        total: total
+      })
+      .select();
+
+    lagiSimpan = false;
+    tombol.textContent = "Selesai";
+
+    if (error) {
+      console.log("ERROR SIMPAN ORDER:", error);
+      alert("Gagal simpan ke Supabase: " + error.message);
+      return;
+    }
+
+    console.log("ORDER KESIMPAN:", data);
+    document.getElementById("modalCheckout").style.display = "none";
+    cartItems.length = 0;
+    updateCart();
+    document.getElementById("cart-items").innerHTML = "Masih kosong";
+    document.getElementById("cart-count").textContent = "0";
+    document.getElementById("cart-total").textContent = "0";
+    document.getElementById("cart-total-bar").textContent = "0";
+    document.getElementById("cart-box").style.display = "none";
+    document.getElementById("namaPesanan").value = "";
+    totalBayar = 0;
+    tampilNotif("Pesanan atas nama " + nama + " masuk. Energi kamu nambah " +
+      Math.floor(total / 5000));
+  }, true);
+});
+// === ANIMASI BADGE LOYALTY PAS ENERGI NAMBAH ===
+(function(){
+  let angkaTerakhir = null;
+
+  setInterval(() => {
+    const badge = document.querySelector(".badge-loyalty");
+    if (!badge) { angkaTerakhir = null; return; }
+
+    const angkaBaru = Number(badge.textContent.replace(/\D/g, "") || 0);
+    if (angkaTerakhir === null) { angkaTerakhir = angkaBaru; return; }
+
+    const selisih = angkaBaru - angkaTerakhir;
+    angkaTerakhir = angkaBaru;
+    if (selisih <= 0) return;
+
+    const tombol = badge.closest(".icon-btn") || badge.parentElement;
+    badge.classList.remove("nambah");
+    tombol.classList.remove("energi-nambah");
+    void badge.offsetWidth;
+    badge.classList.add("nambah");
+    tombol.classList.add("energi-nambah");
+
+    const terbang = document.createElement("span");
+    terbang.className = "energi-terbang";
+    terbang.textContent = "+" + selisih + " Energi";
+    tombol.appendChild(terbang);
+
+    setTimeout(() => {
+      terbang.remove();
+      badge.classList.remove("nambah");
+      tombol.classList.remove("energi-nambah");
+    }, 1200);
+  }, 300);
+})();
+// === MODAL ERROR PROPER, PENGGANTI ALERT ===
+(function(){
+  const overlay = document.createElement("div");
+  overlay.className = "modal-error";
+  overlay.innerHTML = `
+    <div class="kotak-error">
+      <div class="ikon-error">!</div>
+      <h3 id="judulError">Ada yang salah</h3>
+      <p id="pesanError"></p>
+      <button type="button" id="tutupError">Coba Lagi</button>
+    </div>`;
+  document.body.appendChild(overlay);
+
+  function tutup(){
+    overlay.classList.remove("tampil");
+    const sandi = document.querySelector('input[type="password"]');
+    if (sandi && sandi.offsetParent !== null) {
+      sandi.value = "";
+      sandi.focus();
+    }
+  }
+  overlay.querySelector("#tutupError").addEventListener("click", tutup);
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) tutup();
+  });
+
+  window.alert = function(pesan){
+    let judul = "Ada yang salah";
+    let isi = String(pesan);
+
+    if (/invalid login credentials/i.test(isi)) {
+      judul = "Kata sandi salah";
+      isi = "Email atau kata sandi yang kamu masukin ga cocok. Cek lagi ya, terus coba sekali lagi.";
+    } else if (/email not confirmed/i.test(isi)) {
+      judul = "Email belum dikonfirmasi";
+      isi = "Cek inbox email kamu, klik link konfirmasinya dulu ya.";
+    } else if (/user already registered/i.test(isi)) {
+      judul = "Email udah terdaftar";
+      isi = "Email ini udah punya akun. Log In aja langsung.";
+    } else if (/password should be/i.test(isi)) {
+      judul = "Kata sandi kependekan";
+      isi = "Kata sandinya minimal 6 karakter ya.";
+    }
+
+    overlay.querySelector("#judulError").textContent = judul;
+    overlay.querySelector("#pesanError").textContent = isi;
+    overlay.classList.remove("tampil");
+    void overlay.offsetWidth;
+    overlay.classList.add("tampil");
+  };
+})();
+// === HALAMAN SAPAAN HABIS LOG IN ===
+(function(){
+  const layar = document.createElement("div");
+  layar.className = "sapaan-login";
+  layar.innerHTML = `
+    <div class="sapaan-isi">
+      <div class="sapaan-kecil">SELAMAT DATANG KEMBALI</div>
+      <h2 class="sapaan-nama"></h2>
+      <p class="sapaan-sub">Energi lo udah nungguin. Mau pesan apa hari ini?</p>
+      <button type="button">Mulai Pesan</button>
+    </div>
+    <div class="sapaan-perahu">⛵</div>
+    <div class="sapaan-ombak"></div>`;
+  document.body.appendChild(layar);
+
+  for (let i = 0; i < 26; i++) {
+    const bintang = document.createElement("span");
+    bintang.className = "sapaan-bintang";
+    bintang.textContent = "✦";
+    bintang.style.left = Math.random() * 96 + "%";
+    bintang.style.top = Math.random() * 45 + "%";
+    bintang.style.fontSize = 10 + Math.random() * 16 + "px";
+    bintang.style.animationDelay = Math.random() * 1.8 + "s";
+    layar.appendChild(bintang);
+  }
+
+  let timer = null;
+  function tutupSapaan(){
+    clearTimeout(timer);
+    layar.style.animation = "none";
+    layar.style.transition = "opacity .6s ease";
+    layar.style.opacity = "1";
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        layar.style.opacity = "0";
+      });
+    });
+    setTimeout(() => {
+      layar.classList.remove("tampil", "hilang");
+      layar.style.opacity = "";
+      layar.style.transition = "";
+      layar.style.animation = "";
+    }, 650);
+  }
+  layar.querySelector("button").addEventListener("click", tutupSapaan);
+  layar.addEventListener("click", (e) => { if (e.target === layar) tutupSapaan(); });
+
+  function tampilSapaan(user){
+    const mentah =
+      user.user_metadata?.full_name ||
+      user.user_metadata?.nama_lengkap ||
+      user.user_metadata?.name ||
+      user.user_metadata?.nama ||
+      "";
+    const namaRapi = mentah.trim()
+      .split(/\s+/)
+      .map((kata) => kata.charAt(0).toUpperCase() + kata.slice(1).toLowerCase())
+      .join(" ");
+
+    const judul = layar.querySelector(".sapaan-nama");
+    judul.innerHTML = "";
+    [...("Halo, " + namaRapi + "!")].forEach((huruf, i) => {
+      const span = document.createElement("span");
+      span.textContent = huruf === " " ? "\u00A0" : huruf;
+      span.style.animationDelay = (0.25 + i * 0.055) + "s";
+      judul.appendChild(span);
+    });
+
+    const perahu = layar.querySelector(".sapaan-perahu");
+    perahu.style.animation = "none";
+    void perahu.offsetWidth;
+    perahu.style.animation = "";
+
+    layar.classList.remove("hilang");
+    layar.classList.add("tampil");
+    clearTimeout(timer);
+    timer = setTimeout(tutupSapaan, 4200);
+  }
+
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT") sessionStorage.removeItem("sapaanLogin");
+    if (event !== "SIGNED_IN" || !session?.user) return;
+    if (sessionStorage.getItem("sapaanLogin") === session.user.id) return;
+    sessionStorage.setItem("sapaanLogin", session.user.id);
+    tampilSapaan(session.user);
+  });
+})();
